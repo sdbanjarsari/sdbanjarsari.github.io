@@ -1,236 +1,196 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zona Seru - SD Negeri Banjarsari</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Awan-awan di background */
-    .cloud { position: absolute; background: #fff; border-radius: 100px; opacity: 0.8; z-index: 0; animation: moveCloud linear infinite; }
-    .cloud::after, .cloud::before { content: ''; position: absolute; background: inherit; border-radius: 50%; }
-    .cloud1 { width: 120px; height: 40px; top: 10%; animation-duration: 25s; }
-    .cloud1::after { width: 50px; height: 50px; top: -25px; left: 20px; }
-    .cloud2 { width: 100px; height: 35px; top: 30%; animation-duration: 35s; animation-delay: -10s; }
-    .cloud2::after { width: 45px; height: 45px; top: -20px; left: 15px; }
-    .cloud3 { width: 150px; height: 50px; top: 60%; animation-duration: 40s; animation-delay: -20s; }
-    .cloud3::after { width: 60px; height: 60px; top: -30px; left: 30px; }
-    @keyframes moveCloud { 0% { left: -200px; } 100% { left: 100vw; } }
-
-    .container { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 20px; }
-    header { text-align: center; padding: 30px 20px; }
-    header h1 { font-size: 2.5em; color: #1e3a5f; text-shadow: 2px 2px 0px white; margin-bottom: 10px; }
-    header p { color: #2c5282; font-size: 1.1em; font-weight: 500; }
-
-    .tombol-kembali {
-      display: inline-block; margin-bottom: 20px; padding: 8px 16px;
-      background: white; color: #1e3a5f; text-decoration: none;
-      border-radius: 20px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
-
-    /* Slider Horizontal */
-    .slider-wrapper {
-      display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
-      padding: 20px 10px 40px 10px; scrollbar-width: none;
-    }
-    .slider-wrapper::-webkit-scrollbar { display: none; }
-
-    .slide-card {
-      min-width: 260px; scroll-snap-align: center;
-      background: rgba(255, 255, 255, 0.95); border-radius: 25px; padding: 30px 20px;
-      text-align: center; cursor: pointer; border: 3px solid white;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.1); transition: transform 0.3s;
-      animation: float 3s ease-in-out infinite;
-    }
-    .slide-card:hover { transform: scale(1.05); }
-    .slide-card:nth-child(1) { animation-delay: 0s; }
-    .slide-card:nth-child(2) { animation-delay: 1s; }
-    .slide-card:nth-child(3) { animation-delay: 2s; }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-
-    .slide-card .emoji { font-size: 3.5em; margin-bottom: 10px; display: block; }
-    .slide-card h3 { color: #1e3a5f; font-size: 1.4em; margin-bottom: 5px; }
-    .slide-card p { color: #4a5568; font-size: 0.9em; }
-
-    /* Pop-up (Modal) */
-    .modal-overlay {
-      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.5); z-index: 1000;
-      justify-content: center; align-items: center; padding: 20px;
-    }
-    .modal-box {
-      background: white; border-radius: 25px; padding: 30px; max-width: 400px; width: 100%;
-      text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: popIn 0.3s ease-out;
-    }
-    @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-
-    .modal-box h2 { color: #1e3a5f; margin-bottom: 10px; }
-    .modal-box p { color: #4a5568; font-size: 1.05em; line-height: 1.5; }
-    .section-title { font-weight: bold; color: #4a5568; margin: 15px 0 10px 0; font-size: 0.9em; }
-    
-    .option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
-    .option-btn {
-      padding: 10px; border: 2px solid #e2e8f0; border-radius: 12px; background: white;
-      cursor: pointer; font-weight: bold; color: #4a5568; transition: all 0.2s;
-    }
-    .option-btn:hover { background: #f7fafc; }
-    .option-btn.selected { background: #87CEEB; color: white; border-color: #4a90e2; transform: scale(1.05); }
-
-    .modal-actions { display: flex; gap: 10px; margin-top: 25px; }
-    .btn { flex: 1; padding: 12px; border-radius: 15px; border: none; font-weight: bold; cursor: pointer; font-size: 1em; }
-    .btn-cancel { background: #f1f5f9; color: #64748b; }
-    .btn-confirm { background: #1e3a5f; color: white; }
-    .btn-confirm:hover { background: #2c5282; }
-    .btn-confirm:disabled { background: #a0aec0; cursor: not-allowed; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zona Seru</title>
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2350;--bg:#f6f3ff;--paper:#fff;--pink:#ff9fb8;--blue:#8ec5ff;--sun:#ffd86b;--mint:#9be3c4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 1rem/1.5 Nunito,system-ui,sans-serif;padding:20px 0 40px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{padding:0 20px;max-width:900px;margin:0 auto 18px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;padding:6px 14px;border:3px solid var(--ink);border-radius:99px;background:var(--paper)}
+h1{font-size:clamp(2.6rem,9vw,4.2rem);font-weight:800;margin-top:18px}
+header p{margin:6px 0 0;font-size:1.05rem}
+.rail-wrap{position:relative;max-width:900px;margin:0 auto}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 20px 28px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(78vw,290px);scroll-snap-align:center;background:var(--c);border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:330px}
+.ico{width:84px;height:84px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;font-size:2.4rem}
+.card h2{font-size:1.9rem;font-weight:800}
+.card p{margin:0;flex:1}
+.btn{font:800 1.1rem "Baloo 2",sans-serif;border:3px solid var(--ink);border-radius:99px;padding:8px 22px;background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.go{background:var(--sun)}
+.nav{display:none;position:absolute;top:45%;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);cursor:pointer;font-size:1.1rem}
+.nav.l{left:-14px}.nav.r{right:-14px}
+@media(hover:hover) and (min-width:700px){.nav{display:grid;place-items:center}}
+dialog{border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);background:var(--paper);color:var(--ink);padding:24px;width:min(92vw,420px)}
+dialog::backdrop{background:rgba(43,35,80,.55)}
+dialog h3{font-size:1.7rem;font-weight:800}
+dialog h4{margin:18px 0 8px;font-size:1rem}
+dialog .sub{margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:6px 14px;border:3px solid var(--ink);border-radius:99px;font-weight:700;background:var(--paper)}
+.chips input:checked+span{background:var(--pink)}
+.chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cats button{font:700 1rem Nunito,sans-serif;text-align:left;padding:10px 12px;border:3px solid var(--ink);border-radius:18px;background:var(--mint);color:var(--ink);cursor:pointer}
+.row{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.empty{text-align:center}
+.empty .big{font-size:3rem}
+@media(prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}}
+</style>
 </head>
 <body>
+<header>
+  <a class="back" href="index.html"><i class="fi fi-sr-angle-left"></i> Kembali</a>
+  <h1>Zona Seru</h1>
+  <p>Geser ke samping buat pilih permainan!</p>
+</header>
 
-  <div class="cloud cloud1"></div>
-  <div class="cloud cloud2"></div>
-  <div class="cloud cloud3"></div>
-
-  <div class="container">
-    <header>
-      <a href="index.html" class="tombol-kembali">← Kembali</a>
-      <h1>🎮 Zona Seru</h1>
-      <p>Geser ke samping buat pilih mata pelajaran! 👉</p>
-    </header>
-
-    <div class="slider-wrapper">
-      <div class="slide-card" onclick="openModal('Bahasa Inggris', 'inggris')">
-        <span class="emoji">🇬🇧</span>
-        <h3>Bahasa Inggris</h3>
-        <p>Daily Activities, Meal Time & Taste</p>
-      </div>
-      <div class="slide-card" onclick="openModal('TIK', 'tik')">
-        <span class="emoji">💻</span>
-        <h3>TIK</h3>
-        <p>Mengenal Komputer & Internet</p>
-      </div>
-      <div class="slide-card" onclick="openModal('SDB', 'sdb')">
-        <span class="emoji">🏫</span>
-        <h3>SDB</h3>
-        <p>Sejarah & Budaya Banjarsari</p>
-      </div>
-    </div>
+<div class="rail-wrap">
+  <button class="nav l" aria-label="Sebelumnya"><i class="fi fi-sr-angle-left"></i></button>
+  <div class="rail" id="rail">
+    <article class="card" style="--c:var(--pink)">
+      <div class="ico"><i class="fi fi-sr-english"></i></div>
+      <h2>Bahasa Inggris</h2>
+      <p>Daily Activities, Meal Time &amp; Taste</p>
+      <button class="btn go" data-kuis="inggris">Main</button>
+    </article>
+    <article class="card" style="--c:var(--blue)">
+      <div class="ico"><i class="fi fi-sr-display-code"></i></div>
+      <h2>TIK</h2>
+      <p>Mengenal Komputer &amp; Internet</p>
+      <button class="btn go" data-kuis="tik">Main</button>
+    </article>
+    <article class="card" style="--c:var(--sun)">
+      <div class="ico"><i class="fi fi-rr-flashcard"></i></div>
+      <h2>Flashcard</h2>
+      <p>Belajar kosakata Inggris lewat kartu. Pilih kategorinya!</p>
+      <button class="btn go" data-flash>Main</button>
+    </article>
   </div>
+  <button class="nav r" aria-label="Berikutnya"><i class="fi fi-sr-angle-right"></i></button>
+</div>
 
-  <!-- Pop-up Pilihan -->
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal-box">
-      <h2 id="modalTitle">Pilih Kuis</h2>
-      
-      <div class="section-title">🎓 Pilih Tingkat Kelas</div>
-      <div class="option-grid" id="gradeOptions">
-        <button class="option-btn" onclick="selectGrade(this, '1')">Kelas 1</button>
-        <button class="option-btn" onclick="selectGrade(this, '2')">Kelas 2</button>
-        <button class="option-btn" onclick="selectGrade(this, '3')">Kelas 3</button>
-        <button class="option-btn" onclick="selectGrade(this, '4')">Kelas 4</button>
-        <button class="option-btn" onclick="selectGrade(this, '5')">Kelas 5</button>
-        <button class="option-btn" onclick="selectGrade(this, '6')">Kelas 6</button>
-      </div>
-
-      <div class="section-title">⚡ Pilih Level Kesulitan</div>
-      <div class="option-grid" id="levelOptions">
-        <button class="option-btn" onclick="selectLevel(this, 'mudah')">Mudah</button>
-        <button class="option-btn" onclick="selectLevel(this, 'sedang')">Sedang</button>
-        <button class="option-btn" onclick="selectLevel(this, 'sulit')">Sulit</button>
-      </div>
-
-      <div class="modal-actions">
-        <button class="btn btn-cancel" onclick="closeModal()">Batal</button>
-        <button class="btn btn-confirm" id="btnConfirm" onclick="confirmAndGo()">Mulai! 🚀</button>
-      </div>
-    </div>
+<!-- Pilih kelas + level -->
+<dialog id="dKuis">
+  <h3>Pilih Kuis</h3>
+  <p class="sub" id="kuisNama"></p>
+  <h4>Tingkat kelas</h4>
+  <div class="chips" id="kelas"></div>
+  <h4>Level kesulitan</h4>
+  <div class="chips" id="level"></div>
+  <div class="row">
+    <button class="btn" data-tutup>Batal</button>
+    <button class="btn go" id="mulai" disabled>Mulai!</button>
   </div>
+</dialog>
 
-  <!-- Pop-up Kalau File Gak Ada -->
-  <div class="modal-overlay" id="missingOverlay">
-    <div class="modal-box">
-      <div style="font-size: 3.5em; margin-bottom: 10px;">🥺</div>
-      <h2>Yah, Belum Ada!</h2>
-      <p>Maaf, level ini belum tersedia.<br>Pak Ulya belum bikin :c</p>
-      <div class="modal-actions" style="justify-content: center;">
-        <button class="btn btn-cancel" onclick="closeMissingPopup()" style="flex: 0 0 auto; padding: 10px 30px;">Oke, Mengerti</button>
-      </div>
-    </div>
-  </div>
+<!-- Pilih kategori flashcard -->
+<dialog id="dFlash">
+  <h3>Pilih Kategori</h3>
+  <div class="cats" id="cats"></div>
+  <div class="row"><button class="btn" data-tutup>Batal</button></div>
+</dialog>
 
-  <script>
-    let currentCategorySlug = '';
-    let selectedGrade = '';
-    let selectedLevel = '';
+<!-- Belum ada -->
+<dialog id="dKosong" class="empty">
+  <div class="big">😢</div>
+  <h3>Yah, belum ada!</h3>
+  <p>Maaf, level ini belum tersedia.<br>Pak Ulya belum bikin :c</p>
+  <div class="row" style="justify-content:center"><button class="btn go" data-tutup>Oke, mengerti</button></div>
+</dialog>
 
-    function openModal(title, slug) {
-      document.getElementById('modalTitle').innerText = 'Kuis ' + title;
-      currentCategorySlug = slug;
-      selectedGrade = '';
-      selectedLevel = '';
-      document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
-      document.getElementById('modalOverlay').style.display = 'flex';
+<script>
+/* ===== Pengaturan: ubah di sini kalau nama file/folder beda ===== */
+const CFG = {
+  folder: "",                       // contoh: "kuis/" (harus diakhiri garis miring)
+  cekFile: true,                    // true = cek dulu filenya ada; false = langsung buka
+  tabBaru: true,                    // true = buka di tab baru; false = di tab yang sama
+  mapel: {
+    inggris: { nama: "Bahasa Inggris", file: "bahasa-inggris" },
+    tik:     { nama: "TIK",            file: "tik" }
+  },
+  levels: ["Mudah", "Sedang", "Sulit"],
+  // nama file kuis: bahasa-inggris-kelas1.mudah.html
+  fileKuis: (m, k, l) => `${CFG.folder}${m}-kelas${k}.${l}.html`,
+  // flashcard: flashcard.html?kategori=animal
+  fileFlash: (kat) => `${CFG.folder}flashcard.html?kategori=${kat}`,
+  kategori: [
+    ["animal","🐶 Animal"],["building","🏫 Building"],["profession","👩‍🏫 Profession"],["fruit","🍎 Fruit"],
+    ["vegetable","🥕 Vegetable"],["food","🍜 Food"],["family-member","👨‍👩‍👧 Family Member"],["countries","🌏 Countries"]
+  ]
+};
+
+const $ = (s) => document.querySelector(s);
+let mapel = null;
+
+// isi pilihan kelas, level, kategori
+$("#kelas").innerHTML = [1,2,3,4,5,6].map(k =>
+  `<label><input type="radio" name="kelas" value="${k}"><span>Kelas ${k}</span></label>`).join("");
+$("#level").innerHTML = CFG.levels.map(l =>
+  `<label><input type="radio" name="level" value="${l.toLowerCase()}"><span>${l}</span></label>`).join("");
+$("#cats").innerHTML = CFG.kategori.map(([v,t]) => `<button data-kat="${v}">${t}</button>`).join("");
+
+// buka dialog
+document.querySelectorAll("[data-kuis]").forEach(b => b.onclick = () => {
+  mapel = CFG.mapel[b.dataset.kuis];
+  $("#kuisNama").textContent = mapel.nama;
+  document.querySelectorAll("#dKuis input").forEach(i => i.checked = false);
+  $("#mulai").disabled = true;
+  $("#dKuis").showModal();
+});
+document.querySelector("[data-flash]").onclick = () => $("#dFlash").showModal();
+document.querySelectorAll("[data-tutup]").forEach(b => b.onclick = () => b.closest("dialog").close());
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+// tombol Mulai aktif kalau kelas & level sudah dipilih
+$("#dKuis").addEventListener("change", () => {
+  $("#mulai").disabled = !($("input[name=kelas]:checked") && $("input[name=level]:checked"));
+});
+
+async function buka(url, dialogAsal) {
+  // tab baru dibuka langsung saat diklik (biar tidak diblokir browser),
+  // lalu diarahkan ke file-nya setelah dicek
+  const tab = CFG.tabBaru ? window.open("", "_blank") : null;
+  if (CFG.cekFile) {
+    try {
+      const r = await fetch(url, { method: "HEAD" });
+      if (!r.ok) throw 0;
+    } catch (e) {
+      if (tab) tab.close();
+      dialogAsal.close();
+      $("#dKosong").showModal();
+      return;
     }
+  }
+  if (tab) { tab.location.href = url; dialogAsal.close(); }
+  else location.href = url;
+}
 
-    function closeModal() { document.getElementById('modalOverlay').style.display = 'none'; }
-    function closeMissingPopup() { document.getElementById('missingOverlay').style.display = 'none'; }
+$("#mulai").onclick = () => {
+  const k = $("input[name=kelas]:checked").value, l = $("input[name=level]:checked").value;
+  buka(CFG.fileKuis(mapel.file, k, l), $("#dKuis"));
+};
+$("#cats").onclick = (e) => {
+  const b = e.target.closest("[data-kat]");
+  if (b) buka(CFG.fileFlash(b.dataset.kat), $("#dFlash"));
+};
 
-    function selectGrade(btn, grade) {
-      document.querySelectorAll('#gradeOptions .option-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedGrade = grade;
-    }
-
-    function selectLevel(btn, level) {
-      document.querySelectorAll('#levelOptions .option-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedLevel = level;
-    }
-
-    // INI OTAK UTAMANYA (CEK FILE DULU SEBELUM PINDAH)
-    function confirmAndGo() {
-      if (!selectedGrade || !selectedLevel) {
-        alert('Pilih Kelas dan Level dulu ya! 😊');
-        return;
-      }
-      
-      const destination = 'zona-seru/' + currentCategorySlug + '-kelas' + selectedGrade + '-' + selectedLevel + '.html';
-      const btn = document.getElementById('btnConfirm');
-      
-      // Ubah tombol jadi "Mencari..." biar user tau lagi diproses
-      btn.innerText = 'Mencari... ⏳';
-      btn.disabled = true;
-
-      // Cek apakah file ada di server
-      fetch(destination)
-        .then(response => {
-          if (response.ok) {
-            // Kalau file ADA, langsung pindah halaman
-            window.location.href = destination;
-          } else {
-            // Kalau file TIDAK ADA (404), munculin pop-up Pak Ulya
-            closeMissingPopup(); // reset dulu
-            document.getElementById('missingOverlay').style.display = 'flex';
-          }
-        })
-        .catch(() => {
-          // Kalau error koneksi, munculin pop-up juga
-          document.getElementById('missingOverlay').style.display = 'flex';
-        })
-        .finally(() => {
-          // Kembalikan tombol seperti semula
-          btn.innerText = 'Mulai! 🚀';
-          btn.disabled = false;
-        });
-    }
-  </script>
-
+// panah geser (desktop)
+const rail = $("#rail");
+$(".nav.l").onclick = () => rail.scrollBy({ left: -300 });
+$(".nav.r").onclick = () => rail.scrollBy({ left: 300 });
+</script>
 </body>
 </html>
