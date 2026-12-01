@@ -146,7 +146,7 @@
       <button onclick="showPage('beranda')" id="nav-beranda" class="nav-btn active px-4 py-2 rounded-full text-sm font-display font-semibold transition-all">Beranda</button>
       <button onclick="showPage('profil')"  id="nav-profil"  class="nav-btn px-4 py-2 rounded-full text-sm font-display font-semibold transition-all">Profil Sekolah</button>
 <button onclick="showPage('alumni')"  id="nav-alumni"  class="nav-btn px-4 py-2 rounded-full text-sm font-display font-semibold transition-all">Alumni</button>
-      <button onclick="window.location.href='zona-seru.html'" class="bg-primary text-on-primary px-5 py-2 rounded-full text-sm font-display font-bold shadow-md hover:shadow-lg hover:scale-105 transition-all">🎮 Zona Seru</button>
+      <button onclick="window.location.href='zona-seru/'" class="bg-primary text-on-primary px-5 py-2 rounded-full text-sm font-display font-bold shadow-md hover:shadow-lg hover:scale-105 transition-all">🎮 Zona Seru</button>
   </div>
 
     <div class="flex items-center gap-3">
@@ -166,7 +166,7 @@
     <button onclick="showPage('profil');toggleMenu()"  class="mob-nav-btn text-left px-4 py-3 rounded-xl text-sm font-display font-semibold w-full transition-all">📋 Profil Sekolah</button>
     <button onclick="showPage('alumni');toggleMenu()"  class="mob-nav-btn text-left px-4 py-3 rounded-xl text-sm font-display font-semibold w-full transition-all">🎓 Alumni</button>
     <button onclick="bukaPendaftaran();toggleMenu()"   class="bg-primary text-on-primary text-left px-4 py-3 rounded-xl text-sm font-display font-bold w-full mt-1">📝 Pendaftaran</button>
-    <button onclick="window.location.href='zona-seru.html'" class="mob-nav-btn text-left px-4 py-3 rounded-xl text-sm font-display font-semibold w-full transition-all">🎮 Zona Seru</button>
+    <button onclick="window.location.href='zona-seru/'" class="mob-nav-btn text-left px-4 py-3 rounded-xl text-sm font-display font-semibold w-full transition-all">🎮 Zona Seru</button>
   </div>
 </header>
 
@@ -799,12 +799,6 @@
   window.addEventListener('scroll', () => {
     document.getElementById('main-header').classList.toggle('shadow-md', window.scrollY > 20);
   });
-</script>
-  <script>
-  // Kalau URL masih ada "index.html", hapus diam-diam tanpa reload
-  if (window.location.pathname.endsWith('/index.html')) {
-    window.history.replaceState(null, '', window.location.pathname.replace('/index.html', '/'));
-  }
 </script>
 </body>
 </html>
