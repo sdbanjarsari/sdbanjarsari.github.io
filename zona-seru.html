@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zona Seru - SD Negeri Banjarsari</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Awan-awan di background */
+    .cloud { position: absolute; background: #fff; border-radius: 100px; opacity: 0.8; z-index: 0; animation: moveCloud linear infinite; }
+    .cloud::after, .cloud::before { content: ''; position: absolute; background: inherit; border-radius: 50%; }
+    .cloud1 { width: 120px; height: 40px; top: 10%; animation-duration: 25s; }
+    .cloud1::after { width: 50px; height: 50px; top: -25px; left: 20px; }
+    .cloud2 { width: 100px; height: 35px; top: 30%; animation-duration: 35s; animation-delay: -10s; }
+    .cloud2::after { width: 45px; height: 45px; top: -20px; left: 15px; }
+    .cloud3 { width: 150px; height: 50px; top: 60%; animation-duration: 40s; animation-delay: -20s; }
+    .cloud3::after { width: 60px; height: 60px; top: -30px; left: 30px; }
+    @keyframes moveCloud { 0% { left: -200px; } 100% { left: 100vw; } }
+
+    .container { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 20px; }
+    header { text-align: center; padding: 30px 20px; }
+    header h1 { font-size: 2.5em; color: #1e3a5f; text-shadow: 2px 2px 0px white; margin-bottom: 10px; }
+    header p { color: #2c5282; font-size: 1.1em; font-weight: 500; }
+
+    .tombol-kembali {
+      display: inline-block; margin-bottom: 20px; padding: 8px 16px;
+      background: white; color: #1e3a5f; text-decoration: none;
+      border-radius: 20px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Slider Horizontal */
+    .slider-wrapper {
+      display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 20px 10px 40px 10px; scrollbar-width: none;
+    }
+    .slider-wrapper::-webkit-scrollbar { display: none; }
+
+    .slide-card {
+      min-width: 260px; scroll-snap-align: center;
+      background: rgba(255, 255, 255, 0.95); border-radius: 25px; padding: 30px 20px;
+      text-align: center; cursor: pointer; border: 3px solid white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1); transition: transform 0.3s;
+      animation: float 3s ease-in-out infinite;
+    }
+    .slide-card:hover { transform: scale(1.05); }
+    .slide-card:nth-child(1) { animation-delay: 0s; }
+    .slide-card:nth-child(2) { animation-delay: 1s; }
+    .slide-card:nth-child(3) { animation-delay: 2s; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .slide-card .emoji { font-size: 3.5em; margin-bottom: 10px; display: block; }
+    .slide-card h3 { color: #1e3a5f; font-size: 1.4em; margin-bottom: 5px; }
+    .slide-card p { color: #4a5568; font-size: 0.9em; }
+
+    /* Pop-up (Modal) */
+    .modal-overlay {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5); z-index: 1000;
+      justify-content: center; align-items: center; padding: 20px;
+    }
+    .modal-box {
+      background: white; border-radius: 25px; padding: 30px; max-width: 400px; width: 100%;
+      text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: popIn 0.3s ease-out;
+    }
+    @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+    .modal-box h2 { color: #1e3a5f; margin-bottom: 10px; }
+    .modal-box p { color: #4a5568; font-size: 1.05em; line-height: 1.5; }
+    .section-title { font-weight: bold; color: #4a5568; margin: 15px 0 10px 0; font-size: 0.9em; }
+    
+    .option-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+    .option-btn {
+      padding: 10px; border: 2px solid #e2e8f0; border-radius: 12px; background: white;
+      cursor: pointer; font-weight: bold; color: #4a5568; transition: all 0.2s;
+    }
+    .option-btn:hover { background: #f7fafc; }
+    .option-btn.selected { background: #87CEEB; color: white; border-color: #4a90e2; transform: scale(1.05); }
+
+    .modal-actions { display: flex; gap: 10px; margin-top: 25px; }
+    .btn { flex: 1; padding: 12px; border-radius: 15px; border: none; font-weight: bold; cursor: pointer; font-size: 1em; }
+    .btn-cancel { background: #f1f5f9; color: #64748b; }
+    .btn-confirm { background: #1e3a5f; color: white; }
+    .btn-confirm:hover { background: #2c5282; }
+    .btn-confirm:disabled { background: #a0aec0; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+
+  <div class="container">
+    <header>
+      <a href="index.html" class="tombol-kembali">← Kembali</a>
+      <h1>🎮 Zona Seru</h1>
+      <p>Geser ke samping buat pilih mata pelajaran! 👉</p>
+    </header>
+
+    <div class="slider-wrapper">
+      <div class="slide-card" onclick="openModal('Bahasa Inggris', 'inggris')">
+        <span class="emoji">🇬🇧</span>
+        <h3>Bahasa Inggris</h3>
+        <p>Daily Activities, Meal Time & Taste</p>
+      </div>
+      <div class="slide-card" onclick="openModal('TIK', 'tik')">
+        <span class="emoji">💻</span>
+        <h3>TIK</h3>
+        <p>Mengenal Komputer & Internet</p>
+      </div>
+      <div class="slide-card" onclick="openModal('SDB', 'sdb')">
+        <span class="emoji">🏫</span>
+        <h3>SDB</h3>
+        <p>Sejarah & Budaya Banjarsari</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up Pilihan -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <h2 id="modalTitle">Pilih Kuis</h2>
+      
+      <div class="section-title">🎓 Pilih Tingkat Kelas</div>
+      <div class="option-grid" id="gradeOptions">
+        <button class="option-btn" onclick="selectGrade(this, '1')">Kelas 1</button>
+        <button class="option-btn" onclick="selectGrade(this, '2')">Kelas 2</button>
+        <button class="option-btn" onclick="selectGrade(this, '3')">Kelas 3</button>
+        <button class="option-btn" onclick="selectGrade(this, '4')">Kelas 4</button>
+        <button class="option-btn" onclick="selectGrade(this, '5')">Kelas 5</button>
+        <button class="option-btn" onclick="selectGrade(this, '6')">Kelas 6</button>
+      </div>
+
+      <div class="section-title">⚡ Pilih Level Kesulitan</div>
+      <div class="option-grid" id="levelOptions">
+        <button class="option-btn" onclick="selectLevel(this, 'mudah')">Mudah</button>
+        <button class="option-btn" onclick="selectLevel(this, 'sedang')">Sedang</button>
+        <button class="option-btn" onclick="selectLevel(this, 'sulit')">Sulit</button>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeModal()">Batal</button>
+        <button class="btn btn-confirm" id="btnConfirm" onclick="confirmAndGo()">Mulai! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up Kalau File Gak Ada -->
+  <div class="modal-overlay" id="missingOverlay">
+    <div class="modal-box">
+      <div style="font-size: 3.5em; margin-bottom: 10px;">🥺</div>
+      <h2>Yah, Belum Ada!</h2>
+      <p>Maaf, level ini belum tersedia.<br>Pak Ulya belum bikin :c</p>
+      <div class="modal-actions" style="justify-content: center;">
+        <button class="btn btn-cancel" onclick="closeMissingPopup()" style="flex: 0 0 auto; padding: 10px 30px;">Oke, Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentCategorySlug = '';
+    let selectedGrade = '';
+    let selectedLevel = '';
+
+    function openModal(title, slug) {
+      document.getElementById('modalTitle').innerText = 'Kuis ' + title;
+      currentCategorySlug = slug;
+      selectedGrade = '';
+      selectedLevel = '';
+      document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+      document.getElementById('modalOverlay').style.display = 'flex';
+    }
+
+    function closeModal() { document.getElementById('modalOverlay').style.display = 'none'; }
+    function closeMissingPopup() { document.getElementById('missingOverlay').style.display = 'none'; }
+
+    function selectGrade(btn, grade) {
+      document.querySelectorAll('#gradeOptions .option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedGrade = grade;
+    }
+
+    function selectLevel(btn, level) {
+      document.querySelectorAll('#levelOptions .option-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedLevel = level;
+    }
+
+    // INI OTAK UTAMANYA (CEK FILE DULU SEBELUM PINDAH)
+    function confirmAndGo() {
+      if (!selectedGrade || !selectedLevel) {
+        alert('Pilih Kelas dan Level dulu ya! 😊');
+        return;
+      }
+      
+      const destination = 'zona-seru/' + currentCategorySlug + '-kelas' + selectedGrade + '-' + selectedLevel + '.html';
+      const btn = document.getElementById('btnConfirm');
+      
+      // Ubah tombol jadi "Mencari..." biar user tau lagi diproses
+      btn.innerText = 'Mencari... ⏳';
+      btn.disabled = true;
+
+      // Cek apakah file ada di server
+      fetch(destination)
+        .then(response => {
+          if (response.ok) {
+            // Kalau file ADA, langsung pindah halaman
+            window.location.href = destination;
+          } else {
+            // Kalau file TIDAK ADA (404), munculin pop-up Pak Ulya
+            closeMissingPopup(); // reset dulu
+            document.getElementById('missingOverlay').style.display = 'flex';
+          }
+        })
+        .catch(() => {
+          // Kalau error koneksi, munculin pop-up juga
+          document.getElementById('missingOverlay').style.display = 'flex';
+        })
+        .finally(() => {
+          // Kembalikan tombol seperti semula
+          btn.innerText = 'Mulai! 🚀';
+          btn.disabled = false;
+        });
+    }
+  </script>
+
+</body>
+</html>
