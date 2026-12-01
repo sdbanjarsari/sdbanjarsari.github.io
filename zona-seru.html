@@ -73,7 +73,7 @@ dialog .sub{margin:4px 0 0}
       <button class="btn go" data-kuis="tik">Main</button>
     </article>
     <article class="card" style="--c:var(--sun)">
-      <div class="ico"><i class="fi fi-rr-flashcard"></i></div>
+      <div class="ico"><i class="fi fi-sr-flashcard"></i></div>
       <h2>Flashcard</h2>
       <p>Belajar kosakata Inggris lewat kartu. Pilih kategorinya!</p>
       <button class="btn go" data-flash>Main</button>
@@ -112,19 +112,19 @@ dialog .sub{margin:4px 0 0}
 </dialog>
 
 <script>
-/* ===== PENGATURAN: ubah di sini kalau nama file/folder beda ===== */
+/* ===== Pengaturan: ubah di sini kalau nama file/folder beda ===== */
 const CFG = {
-  folder: "zona-seru/",             // ✅ DIUBAH: file kuis ada di dalam folder zona-seru
+  folder: "zona-seru/",             // folder tempat file kuis (harus diakhiri garis miring)
   cekFile: true,                    // true = cek dulu filenya ada; false = langsung buka
-  tabBaru: false,                   // false = buka di tab yang sama (biar gak diblokir browser)
+  tabBaru: true,                    // true = buka di tab baru; false = di tab yang sama
   mapel: {
-    inggris: { nama: "Bahasa Inggris", file: "inggris" },  // ✅ DIUBAH: sesuai nama file asli
+    inggris: { nama: "Bahasa Inggris", file: "inggris" },
     tik:     { nama: "TIK",            file: "tik" }
   },
   levels: ["Mudah", "Sedang", "Sulit"],
-  // ✅ DIUBAH: nama file jadi inggris-kelas4-mudah.html (pakai strip, bukan titik)
+  // nama file kuis: inggris-kelas4-mudah.html, tik-kelas3-mudah.html
   fileKuis: (m, k, l) => `${CFG.folder}${m}-kelas${k}-${l}.html`,
-  // flashcard: zona-seru/flashcard.html?kategori=animal
+  // flashcard: flashcard.html?kategori=animal
   fileFlash: (kat) => `${CFG.folder}flashcard.html?kategori=${kat}`,
   kategori: [
     ["animal","🐶 Animal"],["building","🏫 Building"],["profession","👩‍🏫 Profession"],["fruit","🍎 Fruit"],
@@ -160,29 +160,22 @@ $("#dKuis").addEventListener("change", () => {
 });
 
 async function buka(url, dialogAsal) {
-  // ✅ DIPERBAIKI: kalau gak bisa ngecek file (misal lagi dites dari komputer),
-  // anggap file-nya ADA dan langsung buka aja. Di GitHub, cek-nya jalan normal.
-  let ada = true;
+  // tab baru dibuka langsung saat diklik (biar tidak diblokir browser),
+  // lalu diarahkan ke file-nya setelah dicek
+  const tab = CFG.tabBaru ? window.open("", "_blank") : null;
   if (CFG.cekFile) {
     try {
       const r = await fetch(url, { method: "HEAD" });
-      ada = r.ok;
+      if (!r.ok) throw 0;
     } catch (e) {
-      ada = true; // browser melarang ngecek → langsung coba buka saja
+      if (tab) tab.close();
+      dialogAsal.close();
+      $("#dKosong").showModal();
+      return;
     }
   }
-  if (!ada) {
-    dialogAsal.close();
-    $("#dKosong").showModal();
-    return;
-  }
-  if (CFG.tabBaru) {
-    const tab = window.open(url, "_blank");
-    if (!tab) location.href = url; // kalau diblokir browser, buka di tab ini aja
-    dialogAsal.close();
-  } else {
-    location.href = url;
-  }
+  if (tab) { tab.location.href = url; dialogAsal.close(); }
+  else location.href = url;
 }
 
 $("#mulai").onclick = () => {
