@@ -112,19 +112,19 @@ dialog .sub{margin:4px 0 0}
 </dialog>
 
 <script>
-/* ===== Pengaturan: ubah di sini kalau nama file/folder beda ===== */
+/* ===== PENGATURAN: ubah di sini kalau nama file/folder beda ===== */
 const CFG = {
-  folder: "",                       // contoh: "kuis/" (harus diakhiri garis miring)
+  folder: "zona-seru/",             // ✅ DIUBAH: file kuis ada di dalam folder zona-seru
   cekFile: true,                    // true = cek dulu filenya ada; false = langsung buka
-  tabBaru: true,                    // true = buka di tab baru; false = di tab yang sama
+  tabBaru: false,                   // false = buka di tab yang sama (biar gak diblokir browser)
   mapel: {
-    inggris: { nama: "Bahasa Inggris", file: "bahasa-inggris" },
+    inggris: { nama: "Bahasa Inggris", file: "inggris" },  // ✅ DIUBAH: sesuai nama file asli
     tik:     { nama: "TIK",            file: "tik" }
   },
   levels: ["Mudah", "Sedang", "Sulit"],
-  // nama file kuis: bahasa-inggris-kelas1.mudah.html
-  fileKuis: (m, k, l) => `${CFG.folder}${m}-kelas${k}.${l}.html`,
-  // flashcard: flashcard.html?kategori=animal
+  // ✅ DIUBAH: nama file jadi inggris-kelas4-mudah.html (pakai strip, bukan titik)
+  fileKuis: (m, k, l) => `${CFG.folder}${m}-kelas${k}-${l}.html`,
+  // flashcard: zona-seru/flashcard.html?kategori=animal
   fileFlash: (kat) => `${CFG.folder}flashcard.html?kategori=${kat}`,
   kategori: [
     ["animal","🐶 Animal"],["building","🏫 Building"],["profession","👩‍🏫 Profession"],["fruit","🍎 Fruit"],
@@ -160,22 +160,29 @@ $("#dKuis").addEventListener("change", () => {
 });
 
 async function buka(url, dialogAsal) {
-  // tab baru dibuka langsung saat diklik (biar tidak diblokir browser),
-  // lalu diarahkan ke file-nya setelah dicek
-  const tab = CFG.tabBaru ? window.open("", "_blank") : null;
+  // ✅ DIPERBAIKI: kalau gak bisa ngecek file (misal lagi dites dari komputer),
+  // anggap file-nya ADA dan langsung buka aja. Di GitHub, cek-nya jalan normal.
+  let ada = true;
   if (CFG.cekFile) {
     try {
       const r = await fetch(url, { method: "HEAD" });
-      if (!r.ok) throw 0;
+      ada = r.ok;
     } catch (e) {
-      if (tab) tab.close();
-      dialogAsal.close();
-      $("#dKosong").showModal();
-      return;
+      ada = true; // browser melarang ngecek → langsung coba buka saja
     }
   }
-  if (tab) { tab.location.href = url; dialogAsal.close(); }
-  else location.href = url;
+  if (!ada) {
+    dialogAsal.close();
+    $("#dKosong").showModal();
+    return;
+  }
+  if (CFG.tabBaru) {
+    const tab = window.open(url, "_blank");
+    if (!tab) location.href = url; // kalau diblokir browser, buka di tab ini aja
+    dialogAsal.close();
+  } else {
+    location.href = url;
+  }
 }
 
 $("#mulai").onclick = () => {
