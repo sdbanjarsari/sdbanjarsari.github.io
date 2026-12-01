@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zona Seru</title>
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2350;--bg:#f6f3ff;--paper:#fff;--pink:#ff9fb8;--blue:#8ec5ff;--sun:#ffd86b;--mint:#9be3c4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 1rem/1.5 Nunito,system-ui,sans-serif;padding:20px 0 40px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{padding:0 20px;max-width:900px;margin:0 auto 18px}
+.back{display:inline-flex;align-items:center;gap:6px;font-weight:700;text-decoration:none;padding:6px 14px;border:3px solid var(--ink);border-radius:99px;background:var(--paper)}
+h1{font-size:clamp(2.6rem,9vw,4.2rem);font-weight:800;margin-top:18px}
+header p{margin:6px 0 0;font-size:1.05rem}
+.rail-wrap{position:relative;max-width:900px;margin:0 auto}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 20px 28px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(78vw,290px);scroll-snap-align:center;background:var(--c);border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:330px}
+.ico{width:84px;height:84px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;font-size:2.4rem}
+.card h2{font-size:1.9rem;font-weight:800}
+.card p{margin:0;flex:1}
+.btn{font:800 1.1rem "Baloo 2",sans-serif;border:3px solid var(--ink);border-radius:99px;padding:8px 22px;background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.go{background:var(--sun)}
+.nav{display:none;position:absolute;top:45%;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);cursor:pointer;font-size:1.1rem}
+.nav.l{left:-14px}.nav.r{right:-14px}
+@media(hover:hover) and (min-width:700px){.nav{display:grid;place-items:center}}
+dialog{border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);background:var(--paper);color:var(--ink);padding:24px;width:min(92vw,420px)}
+dialog::backdrop{background:rgba(43,35,80,.55)}
+dialog h3{font-size:1.7rem;font-weight:800}
+dialog h4{margin:18px 0 8px;font-size:1rem}
+dialog .sub{margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:6px 14px;border:3px solid var(--ink);border-radius:99px;font-weight:700;background:var(--paper)}
+.chips input:checked+span{background:var(--pink)}
+.chips input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cats button{font:700 1rem Nunito,sans-serif;text-align:left;padding:10px 12px;border:3px solid var(--ink);border-radius:18px;background:var(--mint);color:var(--ink);cursor:pointer}
+.row{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.empty{text-align:center}
+.empty .big{font-size:3rem}
+@media(prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html"><i class="fi fi-sr-angle-left"></i> Kembali</a>
+  <h1>Zona Seru</h1>
+  <p>Geser ke samping buat pilih permainan!</p>
+</header>
+
+<div class="rail-wrap">
+  <button class="nav l" aria-label="Sebelumnya"><i class="fi fi-sr-angle-left"></i></button>
+  <div class="rail" id="rail">
+    <article class="card" style="--c:var(--pink)">
+      <div class="ico"><i class="fi fi-sr-english"></i></div>
+      <h2>Bahasa Inggris</h2>
+      <p>Daily Activities, Meal Time &amp; Taste</p>
+      <button class="btn go" data-kuis="inggris">Main</button>
+    </article>
+    <article class="card" style="--c:var(--blue)">
+      <div class="ico"><i class="fi fi-sr-display-code"></i></div>
+      <h2>TIK</h2>
+      <p>Mengenal Komputer &amp; Internet</p>
+      <button class="btn go" data-kuis="tik">Main</button>
+    </article>
+    <article class="card" style="--c:var(--sun)">
+      <div class="ico"><i class="fi fi-rr-flashcard"></i></div>
+      <h2>Flashcard</h2>
+      <p>Belajar kosakata Inggris lewat kartu. Pilih kategorinya!</p>
+      <button class="btn go" data-flash>Main</button>
+    </article>
+  </div>
+  <button class="nav r" aria-label="Berikutnya"><i class="fi fi-sr-angle-right"></i></button>
+</div>
+
+<!-- Pilih kelas + level -->
+<dialog id="dKuis">
+  <h3>Pilih Kuis</h3>
+  <p class="sub" id="kuisNama"></p>
+  <h4>Tingkat kelas</h4>
+  <div class="chips" id="kelas"></div>
+  <h4>Level kesulitan</h4>
+  <div class="chips" id="level"></div>
+  <div class="row">
+    <button class="btn" data-tutup>Batal</button>
+    <button class="btn go" id="mulai" disabled>Mulai!</button>
+  </div>
+</dialog>
+
+<!-- Pilih kategori flashcard -->
+<dialog id="dFlash">
+  <h3>Pilih Kategori</h3>
+  <div class="cats" id="cats"></div>
+  <div class="row"><button class="btn" data-tutup>Batal</button></div>
+</dialog>
+
+<!-- Belum ada -->
+<dialog id="dKosong" class="empty">
+  <div class="big">😢</div>
+  <h3>Yah, belum ada!</h3>
+  <p>Maaf, level ini belum tersedia.<br>Pak Ulya belum bikin :c</p>
+  <div class="row" style="justify-content:center"><button class="btn go" data-tutup>Oke, mengerti</button></div>
+</dialog>
+
+<script>
+/* ===== PENGATURAN: ubah di sini kalau nama file/folder beda ===== */
+const CFG = {
+  folder: "bahan/",                 // ✅ file kuis ada di dalam folder bahan/
+  cekFile: true,                    // true = cek dulu filenya ada; false = langsung buka
+  tabBaru: false,                   // false = buka di tab yang sama (biar gak diblokir browser)
+  mapel: {
+    inggris: { nama: "Bahasa Inggris", file: "inggris" },  // ✅ DIUBAH: sesuai nama file asli
+    tik:     { nama: "TIK",            file: "tik" }
+  },
+  levels: ["Mudah", "Sedang", "Sulit"],
+  // ✅ DIUBAH: nama file jadi inggris-kelas4-mudah.html (pakai strip, bukan titik)
+  fileKuis: (m, k, l) => `${CFG.folder}${m}-kelas${k}-${l}.html`,
+  // flashcard: bahan/match-animal.html
+  fileFlash: (kat) => `${CFG.folder}match-${kat}.html`,
+  kategori: [
+    ["animal","🐶 Animal"],["building","🏫 Building"],["profession","👩‍🏫 Profession"],["fruit","🍎 Fruit"],
+    ["vegetable","🥕 Vegetable"],["food","🍜 Food"],["family-member","👨‍👩‍👧 Family Member"],["countries","🌏 Countries"]
+  ]
+};
+
+const $ = (s) => document.querySelector(s);
+let mapel = null;
+
+// isi pilihan kelas, level, kategori
+$("#kelas").innerHTML = [1,2,3,4,5,6].map(k =>
+  `<label><input type="radio" name="kelas" value="${k}"><span>Kelas ${k}</span></label>`).join("");
+$("#level").innerHTML = CFG.levels.map(l =>
+  `<label><input type="radio" name="level" value="${l.toLowerCase()}"><span>${l}</span></label>`).join("");
+$("#cats").innerHTML = CFG.kategori.map(([v,t]) => `<button data-kat="${v}">${t}</button>`).join("");
+
+// buka dialog
+document.querySelectorAll("[data-kuis]").forEach(b => b.onclick = () => {
+  mapel = CFG.mapel[b.dataset.kuis];
+  $("#kuisNama").textContent = mapel.nama;
+  document.querySelectorAll("#dKuis input").forEach(i => i.checked = false);
+  $("#mulai").disabled = true;
+  $("#dKuis").showModal();
+});
+document.querySelector("[data-flash]").onclick = () => $("#dFlash").showModal();
+document.querySelectorAll("[data-tutup]").forEach(b => b.onclick = () => b.closest("dialog").close());
+document.querySelectorAll("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
+
+// tombol Mulai aktif kalau kelas & level sudah dipilih
+$("#dKuis").addEventListener("change", () => {
+  $("#mulai").disabled = !($("input[name=kelas]:checked") && $("input[name=level]:checked"));
+});
+
+async function buka(url, dialogAsal) {
+  // ✅ DIPERBAIKI: kalau gak bisa ngecek file (misal lagi dites dari komputer),
+  // anggap file-nya ADA dan langsung buka aja. Di GitHub, cek-nya jalan normal.
+  let ada = true;
+  if (CFG.cekFile) {
+    try {
+      const r = await fetch(url, { method: "HEAD" });
+      ada = r.ok;
+    } catch (e) {
+      ada = true; // browser melarang ngecek → langsung coba buka saja
+    }
+  }
+  if (!ada) {
+    dialogAsal.close();
+    $("#dKosong").showModal();
+    return;
+  }
+  if (CFG.tabBaru) {
+    const tab = window.open(url, "_blank");
+    if (!tab) location.href = url; // kalau diblokir browser, buka di tab ini aja
+    dialogAsal.close();
+  } else {
+    location.href = url;
+  }
+}
+
+$("#mulai").onclick = () => {
+  const k = $("input[name=kelas]:checked").value, l = $("input[name=level]:checked").value;
+  buka(CFG.fileKuis(mapel.file, k, l), $("#dKuis"));
+};
+$("#cats").onclick = (e) => {
+  const b = e.target.closest("[data-kat]");
+  if (b) buka(CFG.fileFlash(b.dataset.kat), $("#dFlash"));
+};
+
+// panah geser (desktop)
+const rail = $("#rail");
+$(".nav.l").onclick = () => rail.scrollBy({ left: -300 });
+$(".nav.r").onclick = () => rail.scrollBy({ left: 300 });
+</script>
+</body>
+</html>
