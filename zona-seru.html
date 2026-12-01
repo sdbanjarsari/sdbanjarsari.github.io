@@ -52,7 +52,7 @@ dialog .sub{margin:4px 0 0}
 </head>
 <body>
 <header>
-  <a class="back" href="./"><i class="fi fi-sr-angle-left"></i> Kembali</a>
+  <a class="back" href="index.html"><i class="fi fi-sr-angle-left"></i> Kembali</a>
   <h1>Zona Seru</h1>
   <p>Geser ke samping buat pilih permainan!</p>
 </header>
@@ -125,7 +125,7 @@ const CFG = {
   // ✅ DIUBAH: nama file jadi inggris-kelas4-mudah.html (pakai strip, bukan titik)
   fileKuis: (m, k, l) => `${CFG.folder}${m}-kelas${k}-${l}.html`,
   // flashcard: zona-seru/flashcard.html?kategori=animal
-  fileFlash: (kat) => `${CFG.folder}flashcard.html?kategori=${kat}`,
+  fileFlash: (kat) => `${CFG.folder}match-${kat}.html`,
   kategori: [
     ["animal","🐶 Animal"],["building","🏫 Building"],["profession","👩‍🏫 Profession"],["fruit","🍎 Fruit"],
     ["vegetable","🥕 Vegetable"],["food","🍜 Food"],["family-member","👨‍👩‍👧 Family Member"],["countries","🌏 Countries"]
