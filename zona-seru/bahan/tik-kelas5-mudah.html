@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis Informatika</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #e9ecf1;
+    --slide: #ffffff;
+    --text: #1d2433;
+    --muted: #6b7385;
+    --line: #c9cfdb;
+    --accent: #2f5fd0;
+    --accent-text: #ffffff;
+    --ok-bg: #d8f3dc;
+    --ok-line: #2e9e4f;
+    --ok-text: #14532d;
+    --bad-bg: #fde0e0;
+    --bad-line: #d33a3a;
+    --bad-text: #7f1d1d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151c;
+      --slide: #1d2230;
+      --text: #eef1f7;
+      --muted: #9aa3b7;
+      --line: #394159;
+      --accent: #6d92ee;
+      --accent-text: #0e1220;
+      --ok-bg: #173a24;
+      --ok-line: #4cc274;
+      --ok-text: #c9f3d6;
+      --bad-bg: #432020;
+      --bad-line: #f26a6a;
+      --bad-text: #ffd4d4;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .slide {
+    width: min(960px, 100%);
+    min-height: min(540px, calc(100vh - 32px));
+    background: var(--slide);
+    border-radius: 6px;
+    box-shadow: 0 2px 18px rgba(0,0,0,.18);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .bar { height: 6px; background: var(--line); }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+  .top {
+    display: flex; justify-content: space-between;
+    padding: 14px 28px 0; color: var(--muted); font-size: 14px;
+  }
+  .body { flex: 1; padding: 18px 28px 12px; display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: clamp(22px, 3.6vw, 34px); line-height: 1.3; margin: 0 0 22px; font-weight: 600; }
+  .opts { display: grid; gap: 10px; }
+  .opt {
+    display: flex; gap: 14px; align-items: center; text-align: left;
+    font: inherit; font-size: clamp(16px, 2.4vw, 21px);
+    color: var(--text); background: transparent;
+    border: 2px solid var(--line); border-radius: 8px;
+    padding: 12px 16px; cursor: pointer;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt:focus-visible, .nav button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .opt .k { font-weight: 700; min-width: 1.4em; color: var(--muted); }
+  .opt:disabled { cursor: default; }
+  .opt.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-text); }
+  .opt.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-text); }
+  .opt.ok .k, .opt.bad .k { color: inherit; }
+  .nav { display: flex; justify-content: space-between; padding: 8px 28px 18px; gap: 12px; }
+  .nav button {
+    font: inherit; font-size: 16px; padding: 10px 22px; border-radius: 6px; cursor: pointer;
+    border: 2px solid var(--line); background: transparent; color: var(--text);
+  }
+  .nav button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+  .nav button:disabled { opacity: .35; cursor: default; }
+  .center { text-align: center; }
+  .score { font-size: clamp(56px, 12vw, 110px); font-weight: 700; margin: 0 0 6px; line-height: 1; }
+  .sub { color: var(--muted); font-size: clamp(16px, 2.4vw, 22px); margin: 0 0 24px; }
+  .center .nav { justify-content: center; }
+</style>
+</head>
+<body>
+<div class="slide" id="slide">
+  <div class="bar"><div id="prog"></div></div>
+  <div class="top"><span>Kuis Informatika</span><span id="count"></span></div>
+  <div class="body" id="body"></div>
+  <div class="nav" id="nav"></div>
+</div>
+
+<script>
+const Q = [
+ ["Berpikir komputasional adalah cara berpikir untuk...", ["Menghafal pelajaran","Menyelesaikan masalah dengan langkah yang runtut","Menghitung cepat","Menulis surat"], 1],
+ ["Urutan langkah-langkah yang runtut untuk menyelesaikan sesuatu disebut...", ["Algoritma","Dekomposisi","Internet","Dokumen"], 0],
+ ["Contoh algoritma dalam kehidupan sehari-hari adalah...", ["Melamun","Cara membuat mie instan","Tidur siang","Bermain tanpa aturan"], 1],
+ ["Algoritma harus dijalankan secara...", ["Acak","Bolak-balik","Berurutan","Sembarangan"], 2],
+ ["Dekomposisi artinya...", ["Menggabungkan semua masalah","Memecah masalah besar menjadi bagian kecil","Menghapus masalah","Menambah masalah"], 1],
+ ["Contoh dekomposisi saat membersihkan kelas adalah...", ["Bersihkan kelas sekaligus sendirian","Membagi tugas: ada yang menyapu, ada yang mengepel, ada yang menghapus papan","Diam saja","Menunggu guru"], 1],
+ ["Tujuan dekomposisi adalah...", ["Supaya masalah makin sulit","Supaya pekerjaan lebih mudah dan cepat selesai","Supaya tidak perlu bekerja","Supaya bingung"], 1],
+ ["Aplikasi pengolah kata digunakan untuk...", ["Menonton video","Mengetik tulisan atau dokumen","Bermain game","Mendengarkan musik"], 1],
+ ["Contoh aplikasi pengolah kata adalah...", ["Microsoft Word","YouTube","WhatsApp","Paint"], 0],
+ ["Google Docs adalah pengolah kata yang dijalankan melalui...", ["Kertas","Internet (browser)","Kalkulator","Radio"], 1],
+ ["Tombol untuk menebalkan huruf di Microsoft Word adalah...", ["B (Bold)","I (Italic)","U (Underline)","X"], 0],
+ ["Huruf yang dicetak miring menggunakan tombol...", ["B","I","U","P"], 1],
+ ["Untuk menyimpan dokumen di Microsoft Word, kita klik...", ["Save","Print","Delete","Close"], 0],
+ ["Bagian dokumen yang biasanya berisi judul disebut...", ["Isi","Judul (title)","Gambar","Tabel"], 1],
+ ["Internet adalah...", ["Jaringan komputer di seluruh dunia","Sebuah buku","Alat tulis","Permainan"], 0],
+ ["Agar bisa membuka internet, kita membutuhkan...", ["Koneksi internet","Pensil","Penggaris","Sepatu"], 0],
+ ["Program untuk membuka situs internet disebut...", ["Browser","Printer","Mouse","Keyboard"], 0],
+ ["Contoh browser adalah...", ["Google Chrome","Microsoft Word","Paint","Notepad"], 0],
+ ["Saat kita mengetik alamat situs lalu menekan Enter, komputer akan...", ["Mematikan diri","Mengirim permintaan ke server melalui internet","Menghapus data","Mencetak dokumen"], 1],
+ ["Manfaat internet dalam belajar adalah...", ["Mencari informasi pelajaran","Mencontek","Bermain terus","Malas belajar"], 0]
+];
+const L = ["a","b","c","d"];
+let cur = 0;
+let ans = new Array(Q.length).fill(null);
+
+const $ = id => document.getElementById(id);
+
+function render() {
+  const body = $("body"), nav = $("nav");
+  $("prog").style.width = (cur / Q.length * 100) + "%";
+  body.className = "body"; nav.className = "nav";
+
+  if (cur >= Q.length) {
+    const score = ans.reduce((s, a, i) => s + (a === Q[i][2] ? 1 : 0), 0);
+    const answered = ans.filter(a => a !== null).length;
+    $("count").textContent = "Selesai";
+    body.classList.add("center");
+    nav.classList.add("center");
+    body.innerHTML = `<p class="score">${score} / ${Q.length}</p>
+      <p class="sub">${answered < Q.length ? (Q.length - answered) + " soal belum dijawab" : "Semua soal sudah dijawab"}</p>`;
+    nav.innerHTML = `<button id="back">Lihat soal</button><button class="primary" id="again">Ulangi</button>`;
+    $("back").onclick = () => { cur = Q.length - 1; render(); };
+    $("again").onclick = () => { ans.fill(null); cur = 0; render(); };
+    return;
+  }
+
+  const [q, opts, right] = Q[cur];
+  $("count").textContent = (cur + 1) + " / " + Q.length;
+  const picked = ans[cur];
+  body.innerHTML = `<h1>${cur + 1}. ${q}</h1><div class="opts"></div>`;
+  const box = body.querySelector(".opts");
+  opts.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="k">${L[i]}.</span><span>${t}</span>`;
+    if (picked !== null) {
+      b.disabled = true;
+      if (i === right) b.classList.add("ok");
+      else if (i === picked) b.classList.add("bad");
+    } else {
+      b.onclick = () => { ans[cur] = i; render(); };
+    }
+    box.appendChild(b);
+  });
+  nav.innerHTML = `<button id="prev" ${cur === 0 ? "disabled" : ""}>Sebelumnya</button>
+    <button class="primary" id="next">${cur === Q.length - 1 ? "Lihat skor" : "Berikutnya"}</button>`;
+  $("prev").onclick = () => { cur--; render(); };
+  $("next").onclick = () => { cur++; render(); };
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && cur < Q.length) { cur++; render(); }
+  else if (e.key === "ArrowLeft" && cur > 0) { cur--; render(); }
+  else if (cur < Q.length && ans[cur] === null) {
+    const i = ["a","b","c","d"].indexOf(e.key.toLowerCase());
+    if (i > -1) { ans[cur] = i; render(); }
+  }
+});
+render();
+</script>
+<script src="bgm.js"></script>
+</body>
+</html>
