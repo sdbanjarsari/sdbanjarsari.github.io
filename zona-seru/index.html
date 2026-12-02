@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zona Seru</title>
 <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#2b2350;--bg:#f6f3ff;--paper:#fff;--pink:#ff9fb8;--blue:#8ec5ff;--sun:#ffd86b;--mint:#9be3c4}
@@ -18,7 +19,7 @@ header{padding:0 20px;max-width:900px;margin:0 auto 18px}
 h1{font-size:clamp(2.6rem,9vw,4.2rem);font-weight:800;margin-top:18px}
 header p{margin:6px 0 0;font-size:1.05rem}
 .rail-wrap{position:relative;max-width:900px;margin:0 auto}
-.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 20px 28px;scrollbar-width:none}
+.rail{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 28px 30px;scroll-padding-inline:28px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)}
 .rail::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(78vw,290px);scroll-snap-align:center;background:var(--c);border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:330px}
 .ico{width:84px;height:84px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;font-size:2.4rem}
@@ -47,6 +48,16 @@ dialog .sub{margin:4px 0 0}
 .row{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
 .empty{text-align:center}
 .empty .big{font-size:3rem}
+.inp{width:100%;font:700 1rem Nunito,sans-serif;color:var(--ink);background:#faf8ff;border:3px solid var(--ink);border-radius:16px;padding:9px 14px;outline:none;user-select:text}
+.inp:focus{box-shadow:0 0 0 4px rgba(142,197,255,.55)}
+.mini{margin:8px 0 0;font-size:.85rem;opacity:.75}
+.rank-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;max-height:52vh;overflow-y:auto}
+.rank-row{display:flex;align-items:center;gap:10px;border:2px solid #e9e4ff;border-radius:16px;padding:8px 12px;background:#faf8ff}
+.rank-row .pos{font:800 1rem "Baloo 2",sans-serif;min-width:24px;text-align:center;opacity:.7}
+.rank-row .who{flex:1;min-width:0}
+.rank-row .nm{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-row .sk{display:block;font-size:.78rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-row .sc{font:800 1.05rem "Baloo 2",sans-serif}
 @media(prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}}
 </style>
 </head>
@@ -73,10 +84,16 @@ dialog .sub{margin:4px 0 0}
       <button class="btn go" data-kuis="tik">Main</button>
     </article>
     <article class="card" style="--c:var(--sun)">
-      <div class="ico"><i class="fi fi-rr-flashcard"></i></div>
+      <div class="ico"><i class="fi fi-sr-file-image"></i></div>
       <h2>Flashcard</h2>
       <p>Belajar kosakata Inggris lewat kartu. Pilih kategorinya!</p>
       <button class="btn go" data-flash>Main</button>
+    </article>
+    <article class="card" style="--c:var(--mint)">
+      <div class="ico"><i class="fi fi-ss-brain-lightning"></i></div>
+      <h2>Cermat Menyusun</h2>
+      <p>Susun huruf untuk menjawab dalam waktu 15 detik!!</p>
+      <button class="btn go" data-cermat>Main</button>
     </article>
   </div>
   <button class="nav r" aria-label="Berikutnya"><i class="fi fi-sr-angle-right"></i></button>
@@ -103,6 +120,47 @@ dialog .sub{margin:4px 0 0}
   <div class="row"><button class="btn" data-tutup>Batal</button></div>
 </dialog>
 
+<!-- Cermat Menyusun: pilih main atau lihat ranking -->
+<dialog id="dCermat">
+  <h3>🧠 Cermat Menyusun</h3>
+  <p class="sub">Susun huruf untuk menjawab dalam waktu 15 detik!!</p>
+  <h4>Cara main</h4>
+  <p class="sub">Huruf jawaban diacak. Klik hurufnya satu per satu sampai katanya benar. Soal Matematika dijawab dengan mengetik angka di papan angka yang ikut diacak. Ada bonus poin kalau cepat menjawab. Total 20 soal dari 7 mata pelajaran.</p>
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap">
+    <button class="btn" id="ccRank">🏆 Ranking</button>
+    <span style="display:flex;gap:10px">
+      <button class="btn" data-tutup>Batal</button>
+      <button class="btn go" id="ccMain">Main</button>
+    </span>
+  </div>
+</dialog>
+
+<!-- Isi nama + pilih kelas + asal sekolah sebelum main -->
+<dialog id="dIdent">
+  <h3>Isi Identitas</h3>
+  <p class="sub">Biar skormu masuk ranking, isi nama, pilih kelas, dan asal sekolah dulu ya.</p>
+  <h4>Nama</h4>
+  <input class="inp" id="idNama" type="text" maxlength="40" placeholder="Contoh: Rani" autocomplete="name">
+  <h4>Kelas</h4>
+  <div class="chips" id="idKelas"></div>
+  <h4>Asal sekolah</h4>
+  <input class="inp" id="idSekolah" type="text" maxlength="60" placeholder="Contoh: SDN Banjarsari" autocomplete="organization">
+  <p class="mini" id="idErr" style="display:none;color:#c2185b;font-weight:800">Nama, kelas, dan asal sekolah harus diisi.</p>
+  <div class="row">
+    <button class="btn" data-tutup>Batal</button>
+    <button class="btn go" id="idMulai">Mulai!</button>
+  </div>
+</dialog>
+
+<!-- Papan peringkat -->
+<dialog id="dRank">
+  <h3>🏆 Ranking</h3>
+  <p class="sub" id="rankInfo"></p>
+  <div class="rank-list" id="rankList"></div>
+  <p class="mini">Skor tersimpan di Google Spreadsheet sekolah dan peringkat berganti otomatis tiap 3 bulan (kuartal).</p>
+  <div class="row"><button class="btn" data-tutup>Tutup</button></div>
+</dialog>
+
 <!-- Belum ada -->
 <dialog id="dKosong" class="empty">
   <div class="big">😢</div>
@@ -116,7 +174,7 @@ dialog .sub{margin:4px 0 0}
 const CFG = {
   folder: "bahan/",                 // ✅ file kuis ada di dalam folder bahan/
   cekFile: true,                    // true = cek dulu filenya ada; false = langsung buka
-  tabBaru: false,                   // false = buka di tab yang sama (biar gak diblokir browser)
+  tabBaru: true,                    // true = game dibuka di tab baru
   mapel: {
     inggris: { nama: "Bahasa Inggris", file: "inggris" },  // ✅ DIUBAH: sesuai nama file asli
     tik:     { nama: "TIK",            file: "tik" }
@@ -126,6 +184,8 @@ const CFG = {
   fileKuis: (m, k, l) => `${CFG.folder}${m}-kelas${k}-${l}.html`,
   // flashcard: bahan/match-animal.html
   fileFlash: (kat) => `${CFG.folder}match-${kat}.html`,
+  // cermat menyusun: bahan/cermat-menyusun.html
+  cermat: "cermat-menyusun.html",
   kategori: [
     ["animal","🐶 Animal"],["building","🏫 Building"],["profession","👩‍🏫 Profession"],["fruit","🍎 Fruit"],
     ["vegetable","🥕 Vegetable"],["food","🍜 Food"],["family-member","👨‍👩‍👧 Family Member"],["countries","🌏 Countries"]
@@ -138,6 +198,8 @@ let mapel = null;
 // isi pilihan kelas, level, kategori
 $("#kelas").innerHTML = [1,2,3,4,5,6].map(k =>
   `<label><input type="radio" name="kelas" value="${k}"><span>Kelas ${k}</span></label>`).join("");
+$("#idKelas").innerHTML = [1,2,3,4,5,6].map(k =>
+  `<label><input type="radio" name="idKelas" value="${k}"><span>${k}</span></label>`).join("");
 $("#level").innerHTML = CFG.levels.map(l =>
   `<label><input type="radio" name="level" value="${l.toLowerCase()}"><span>${l}</span></label>`).join("");
 $("#cats").innerHTML = CFG.kategori.map(([v,t]) => `<button data-kat="${v}">${t}</button>`).join("");
@@ -160,29 +222,30 @@ $("#dKuis").addEventListener("change", () => {
 });
 
 async function buka(url, dialogAsal) {
-  // ✅ DIPERBAIKI: kalau gak bisa ngecek file (misal lagi dites dari komputer),
-  // anggap file-nya ADA dan langsung buka aja. Di GitHub, cek-nya jalan normal.
+  // Tab baru dibuka DULU, langsung di dalam klik, supaya tidak diblokir browser.
+  // Isi tab baru diarahkan ke game setelah file-nya dipastikan ada.
+  const tab = CFG.tabBaru ? window.open("", "_blank") : null;
+
+  // File dianggap ADA, kecuali server jelas-jelas menjawab 404 (file tidak ada).
+  // Jadi popup "Pak Ulya belum bikin" tidak muncul untuk file yang sebenarnya ada.
   let ada = true;
   if (CFG.cekFile) {
     try {
-      const r = await fetch(url, { method: "HEAD" });
-      ada = r.ok;
+      const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+      ada = r.status !== 404;
     } catch (e) {
       ada = true; // browser melarang ngecek → langsung coba buka saja
     }
   }
   if (!ada) {
+    if (tab) tab.close(); // tutup tab kosong tadi
     dialogAsal.close();
     $("#dKosong").showModal();
     return;
   }
-  if (CFG.tabBaru) {
-    const tab = window.open(url, "_blank");
-    if (!tab) location.href = url; // kalau diblokir browser, buka di tab ini aja
-    dialogAsal.close();
-  } else {
-    location.href = url;
-  }
+  if (tab) tab.location.href = url;
+  else location.href = url; // tab baru diblokir browser → buka di tab ini
+  dialogAsal.close();
 }
 
 $("#mulai").onclick = () => {
@@ -194,10 +257,95 @@ $("#cats").onclick = (e) => {
   if (b) buka(CFG.fileFlash(b.dataset.kat), $("#dFlash"));
 };
 
+/* ===== Cermat Menyusun: pop-up Main / Ranking + identitas ===== */
+const dCermat = $("#dCermat"), dIdent = $("#dIdent"), dRank = $("#dRank");
+
+$("[data-cermat]").onclick = () => dCermat.showModal();
+
+// tombol Ranking: tampilkan papan peringkat
+$("#ccRank").onclick = () => {
+  dCermat.close();
+  tampilRanking();
+};
+
+function gambarRanking(memuat) {
+  const daftar = window.CCRank ? CCRank.ambil(20) : [];
+  $("#rankInfo").textContent = window.CCRank
+    ? CCRank.labelPeriode() + " · reset berikutnya " + CCRank.tanggalResetTeks()
+    : "";
+
+  if (!daftar.length) {
+    $("#rankList").innerHTML = memuat
+      ? '<p class="mini" style="text-align:center;padding:24px 0;margin:0">Mengambil data dari spreadsheet… ⏳</p>'
+      : '<p class="mini" style="text-align:center;padding:24px 0;margin:0">Belum ada skor di kuartal ini. Yuk jadi yang pertama! 🚀</p>';
+  } else {
+    $("#rankList").innerHTML = daftar.map((e, i) => {
+      const medali = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1);
+      return `<div class="rank-row">
+        <span class="pos">${medali}</span>
+        <span class="who">
+          <span class="nm">${escHTML(e.nama)}</span>
+          <span class="sk">${escHTML([e.sekolah, e.kelas ? "Kelas " + e.kelas : ""].filter(Boolean).join(" · "))} · ${window.CCRank ? CCRank.tanggalTeks(e.tanggal) : ""}</span>
+        </span>
+        <span class="sc">${e.skor}</span>
+      </div>`;
+    }).join("");
+  }
+}
+
+function tampilRanking() {
+  gambarRanking(true);
+  dRank.showModal();
+  // Ambil data terbaru dari spreadsheet, lalu gambar ulang
+  if (window.CCRank && CCRank.segarkan) CCRank.segarkan(() => gambarRanking(false));
+}
+
+function escHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// tombol Main: minta nama + pilih kelas + asal sekolah dulu
+$("#ccMain").onclick = () => {
+  dCermat.close();
+  const ingat = window.CCRank ? CCRank.ambilIdentitas() : { nama: "", sekolah: "", kelas: "" };
+  $("#idNama").value = ingat.nama;
+  document.querySelectorAll("input[name=idKelas]").forEach(r => {
+    r.checked = r.value === String(ingat.kelas).trim();
+  });
+  $("#idSekolah").value = ingat.sekolah;
+  $("#idErr").style.display = "none";
+  dIdent.showModal();
+};
+
+// setelah identitas diisi → buka gamenya di tab baru
+$("#idMulai").onclick = () => {
+  const nama = $("#idNama").value.trim();
+  const kelasEl = $("input[name=idKelas]:checked");
+  const kelas = kelasEl ? kelasEl.value : "";
+  const sekolah = $("#idSekolah").value.trim();
+  if (!nama || !kelas || !sekolah) {
+    $("#idErr").style.display = "block";
+    return;
+  }
+  if (window.CCRank) CCRank.simpanIdentitas(nama, sekolah, kelas);
+
+  const url = CFG.folder + CFG.cermat +
+    "?nama=" + encodeURIComponent(nama) +
+    "&kelas=" + encodeURIComponent(kelas) +
+    "&sekolah=" + encodeURIComponent(sekolah);
+
+  // tab baru dibuka langsung di dalam klik supaya tidak diblokir browser
+  const tab = CFG.tabBaru ? window.open(url, "_blank") : null;
+  if (!tab) location.href = url;
+  dIdent.close();
+};
+
 // panah geser (desktop)
 const rail = $("#rail");
 $(".nav.l").onclick = () => rail.scrollBy({ left: -300 });
 $(".nav.r").onclick = () => rail.scrollBy({ left: 300 });
 </script>
+<script src="bahan/rank-cermat.js"></script>
+<script src="bahan/bgm.js"></script>
 </body>
 </html>
