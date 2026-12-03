@@ -6,9 +6,10 @@
 <title>Zona Seru</title>
 <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
 <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-thin-straight/css/uicons-thin-straight.css">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b2350;--bg:#f6f3ff;--paper:#fff;--pink:#ff9fb8;--blue:#8ec5ff;--sun:#ffd86b;--mint:#9be3c4}
+:root{--ink:#2b2350;--bg:#f6f3ff;--paper:#fff;--pink:#ff9fb8;--blue:#8ec5ff;--sun:#ffd86b;--mint:#9be3c4;--violet:#c9b8ff;--peach:#ffc9a3}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 1rem/1.5 Nunito,system-ui,sans-serif;padding:20px 0 40px}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}
@@ -21,7 +22,7 @@ header p{margin:6px 0 0;font-size:1.05rem}
 .rail-wrap{position:relative;max-width:900px;margin:0 auto}
 .rail{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 28px 30px;scroll-padding-inline:28px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 34px,#000 calc(100% - 34px),transparent 100%)}
 .rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(78vw,290px);scroll-snap-align:center;background:var(--c);border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:330px}
+.card{flex:0 0 min(78vw,290px);scroll-snap-align:center;scroll-snap-stop:always;background:var(--c);border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:330px}
 .ico{width:84px;height:84px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;font-size:2.4rem}
 .card h2{font-size:1.9rem;font-weight:800}
 .card p{margin:0;flex:1}
@@ -29,9 +30,6 @@ header p{margin:6px 0 0;font-size:1.05rem}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn.go{background:var(--sun)}
-.nav{display:none;position:absolute;top:45%;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);cursor:pointer;font-size:1.1rem}
-.nav.l{left:-14px}.nav.r{right:-14px}
-@media(hover:hover) and (min-width:700px){.nav{display:grid;place-items:center}}
 dialog{border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);background:var(--paper);color:var(--ink);padding:24px;width:min(92vw,420px)}
 dialog::backdrop{background:rgba(43,35,80,.55)}
 dialog h3{font-size:1.7rem;font-weight:800}
@@ -69,20 +67,8 @@ dialog .sub{margin:4px 0 0}
 </header>
 
 <div class="rail-wrap">
-  <button class="nav l" aria-label="Sebelumnya"><i class="fi fi-sr-angle-left"></i></button>
   <div class="rail" id="rail">
-    <article class="card" style="--c:var(--pink)">
-      <div class="ico"><i class="fi fi-sr-english"></i></div>
-      <h2>Bahasa Inggris</h2>
-      <p>Daily Activities, Meal Time &amp; Taste</p>
-      <button class="btn go" data-kuis="inggris">Main</button>
-    </article>
-    <article class="card" style="--c:var(--blue)">
-      <div class="ico"><i class="fi fi-sr-display-code"></i></div>
-      <h2>TIK</h2>
-      <p>Mengenal Komputer &amp; Internet</p>
-      <button class="btn go" data-kuis="tik">Main</button>
-    </article>
+
     <article class="card" style="--c:var(--sun)">
       <div class="ico"><i class="fi fi-sr-file-image"></i></div>
       <h2>Flashcard</h2>
@@ -95,8 +81,32 @@ dialog .sub{margin:4px 0 0}
       <p>Susun huruf untuk menjawab dalam waktu 15 detik!!</p>
       <button class="btn go" data-cermat>Main</button>
     </article>
+    <article class="card" style="--c:var(--violet)">
+      <div class="ico"><i class="fi fi-ts-brain-stress"></i></div>
+      <h2>Math Blitz</h2>
+      <p>Perhitungan matematika dasar! Ada penjumlahan, pengurangan, perkalian, pembagian, serta kombinasi yang bisa kamu pilih! Seberapa cepat kamu bisa melakukannya??</p>
+      <button class="btn go" data-blitz>Main</button>
+    </article>
+    <article class="card" style="--c:var(--peach)">
+      <div class="ico"><i class="fi fi-sr-pizza-slice"></i></div>
+      <h2>Lab Pecahan</h2>
+      <p>Belajar pecahan dengan visual.</p>
+      <button class="btn go" data-pecahan>Main</button>
+    </article>
+        <article class="card" style="--c:var(--pink)">
+      <div class="ico"><i class="fi fi-sr-english"></i></div>
+      <h2>Bahasa Inggris</h2>
+      <p>Daily Activities, Meal Time &amp; Taste</p>
+      <button class="btn go" data-kuis="inggris">Main</button>
+    </article>
+    <article class="card" style="--c:var(--blue)">
+      <div class="ico"><i class="fi fi-sr-display-code"></i></div>
+      <h2>TIK</h2>
+      <p>Mengenal Komputer &amp; Internet</p>
+      <button class="btn go" data-kuis="tik">Main</button>
+    </article>
+
   </div>
-  <button class="nav r" aria-label="Berikutnya"><i class="fi fi-sr-angle-right"></i></button>
 </div>
 
 <!-- Pilih kelas + level -->
@@ -135,14 +145,29 @@ dialog .sub{margin:4px 0 0}
   </div>
 </dialog>
 
-<!-- Isi nama + pilih kelas + asal sekolah sebelum main -->
+<!-- Math Blitz: pilih main atau lihat ranking -->
+<dialog id="dBlitz">
+  <h3>⚡ Math Blitz</h3>
+  <p class="sub">Perhitungan matematika dasar!</p>
+  <h4>Cara main</h4>
+  <p class="sub">Pilih penjumlahan, pengurangan, perkalian, pembagian, atau kombinasinya. Soal muncul satu per satu dan dijawab dengan papan angka. Makin cepat menjawab dan makin panjang rentetan benar, makin besar poinnya.</p>
+  <div class="row" style="justify-content:space-between;flex-wrap:wrap">
+    <button class="btn" id="mbRank">🏆 Ranking</button>
+    <span style="display:flex;gap:10px">
+      <button class="btn" data-tutup>Batal</button>
+      <button class="btn go" id="mbMain">Main</button>
+    </span>
+  </div>
+</dialog>
+
+<!-- Isi nama + asal sekolah sebelum main -->
 <dialog id="dIdent">
   <h3>Isi Identitas</h3>
-  <p class="sub">Biar skormu masuk ranking, isi nama, pilih kelas, dan asal sekolah dulu ya.</p>
+  <p class="sub">Biar skormu masuk ranking, isi nama, kelas, dan asal sekolah dulu ya.</p>
   <h4>Nama</h4>
   <input class="inp" id="idNama" type="text" maxlength="40" placeholder="Contoh: Rani" autocomplete="name">
   <h4>Kelas</h4>
-  <div class="chips" id="idKelas"></div>
+  <input class="inp" id="idKelas" type="text" maxlength="10" placeholder="Contoh: 5A" autocomplete="off">
   <h4>Asal sekolah</h4>
   <input class="inp" id="idSekolah" type="text" maxlength="60" placeholder="Contoh: SDN Banjarsari" autocomplete="organization">
   <p class="mini" id="idErr" style="display:none;color:#c2185b;font-weight:800">Nama, kelas, dan asal sekolah harus diisi.</p>
@@ -154,10 +179,10 @@ dialog .sub{margin:4px 0 0}
 
 <!-- Papan peringkat -->
 <dialog id="dRank">
-  <h3>🏆 Ranking</h3>
+  <h3 id="rankTitle">🏆 Ranking</h3>
   <p class="sub" id="rankInfo"></p>
   <div class="rank-list" id="rankList"></div>
-  <p class="mini">Skor tersimpan di Google Spreadsheet sekolah dan peringkat berganti otomatis tiap 3 bulan (kuartal).</p>
+  <p class="mini">Skor tersimpan di Google Spreadsheet sekolah (Cermat Menyusun dan Math Blitz punya sheet sendiri) dan peringkat berganti otomatis tiap 3 bulan (kuartal).</p>
   <div class="row"><button class="btn" data-tutup>Tutup</button></div>
 </dialog>
 
@@ -186,6 +211,10 @@ const CFG = {
   fileFlash: (kat) => `${CFG.folder}match-${kat}.html`,
   // cermat menyusun: bahan/cermat-menyusun.html
   cermat: "cermat-menyusun.html",
+  // math blitz: bahan/mathblitz.html
+  blitz: "mathblitz.html",
+  // lab pecahan: bahan/pecahanlab.html
+  pecahan: "pecahanlab.html",
   kategori: [
     ["animal","🐶 Animal"],["building","🏫 Building"],["profession","👩‍🏫 Profession"],["fruit","🍎 Fruit"],
     ["vegetable","🥕 Vegetable"],["food","🍜 Food"],["family-member","👨‍👩‍👧 Family Member"],["countries","🌏 Countries"]
@@ -198,8 +227,6 @@ let mapel = null;
 // isi pilihan kelas, level, kategori
 $("#kelas").innerHTML = [1,2,3,4,5,6].map(k =>
   `<label><input type="radio" name="kelas" value="${k}"><span>Kelas ${k}</span></label>`).join("");
-$("#idKelas").innerHTML = [1,2,3,4,5,6].map(k =>
-  `<label><input type="radio" name="idKelas" value="${k}"><span>${k}</span></label>`).join("");
 $("#level").innerHTML = CFG.levels.map(l =>
   `<label><input type="radio" name="level" value="${l.toLowerCase()}"><span>${l}</span></label>`).join("");
 $("#cats").innerHTML = CFG.kategori.map(([v,t]) => `<button data-kat="${v}">${t}</button>`).join("");
@@ -239,13 +266,13 @@ async function buka(url, dialogAsal) {
   }
   if (!ada) {
     if (tab) tab.close(); // tutup tab kosong tadi
-    dialogAsal.close();
+    if (dialogAsal) dialogAsal.close();
     $("#dKosong").showModal();
     return;
   }
   if (tab) tab.location.href = url;
   else location.href = url; // tab baru diblokir browser → buka di tab ini
-  dialogAsal.close();
+  if (dialogAsal) dialogAsal.close();
 }
 
 $("#mulai").onclick = () => {
@@ -262,16 +289,45 @@ const dCermat = $("#dCermat"), dIdent = $("#dIdent"), dRank = $("#dRank");
 
 $("[data-cermat]").onclick = () => dCermat.showModal();
 
+/* ===== Math Blitz & Lab Pecahan ===== */
+const dBlitz = $("#dBlitz");
+
+$("[data-blitz]").onclick = () => dBlitz.showModal();
+
+// Lab Pecahan tidak punya ranking, jadi langsung dibuka
+$("[data-pecahan]").onclick = () => buka(CFG.folder + CFG.pecahan, null);
+
+// Math Blitz: identitas diisi di dalam gamenya sendiri
+$("#mbMain").onclick = () => buka(CFG.folder + CFG.blitz, dBlitz);
+
 // tombol Ranking: tampilkan papan peringkat
 $("#ccRank").onclick = () => {
   dCermat.close();
-  tampilRanking();
+  tampilRanking("cermat");
+};
+$("#mbRank").onclick = () => {
+  dBlitz.close();
+  tampilRanking("mathblitz");
 };
 
+let rankGame = "cermat";
+
+function rankEngine(game) {
+  return game === "mathblitz" ? window.MathRank : window.CCRank;
+}
+
+function detikTeks(d) {
+  d = Number(d) || 0;
+  if (!d) return "";
+  return Math.floor(d / 60) + ":" + String(d % 60).padStart(2, "0");
+}
+
 function gambarRanking(memuat) {
-  const daftar = window.CCRank ? CCRank.ambil(20) : [];
-  $("#rankInfo").textContent = window.CCRank
-    ? CCRank.labelPeriode() + " · reset berikutnya " + CCRank.tanggalResetTeks()
+  const R = rankEngine(rankGame);
+  const daftar = R ? R.ambil(20) : [];
+  $("#rankInfo").textContent = R
+    ? (rankGame === "mathblitz" ? "Math Blitz" : "Cermat Menyusun") + " · " +
+      R.labelPeriode() + " · reset berikutnya " + R.tanggalResetTeks()
     : "";
 
   if (!daftar.length) {
@@ -285,7 +341,7 @@ function gambarRanking(memuat) {
         <span class="pos">${medali}</span>
         <span class="who">
           <span class="nm">${escHTML(e.nama)}</span>
-          <span class="sk">${escHTML([e.sekolah, e.kelas ? "Kelas " + e.kelas : ""].filter(Boolean).join(" · "))} · ${window.CCRank ? CCRank.tanggalTeks(e.tanggal) : ""}</span>
+          <span class="sk">${escHTML([e.sekolah, e.kelas ? "Kelas " + e.kelas : "", rankGame === "mathblitz" ? detikTeks(e.waktu) : ""].filter(Boolean).join(" · "))} · ${R ? R.tanggalTeks(e.tanggal) : ""}</span>
         </span>
         <span class="sc">${e.skor}</span>
       </div>`;
@@ -293,25 +349,26 @@ function gambarRanking(memuat) {
   }
 }
 
-function tampilRanking() {
+function tampilRanking(game) {
+  rankGame = game === "mathblitz" ? "mathblitz" : "cermat";
+  $("#rankTitle").textContent = rankGame === "mathblitz" ? "🏆 Ranking Math Blitz" : "🏆 Ranking Cermat Menyusun";
   gambarRanking(true);
   dRank.showModal();
   // Ambil data terbaru dari spreadsheet, lalu gambar ulang
-  if (window.CCRank && CCRank.segarkan) CCRank.segarkan(() => gambarRanking(false));
+  const R = rankEngine(rankGame);
+  if (R && R.segarkan) R.segarkan(() => gambarRanking(false));
 }
 
 function escHTML(s) {
   return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-// tombol Main: minta nama + pilih kelas + asal sekolah dulu
+// tombol Main: minta nama + asal sekolah dulu
 $("#ccMain").onclick = () => {
   dCermat.close();
   const ingat = window.CCRank ? CCRank.ambilIdentitas() : { nama: "", sekolah: "", kelas: "" };
   $("#idNama").value = ingat.nama;
-  document.querySelectorAll("input[name=idKelas]").forEach(r => {
-    r.checked = r.value === String(ingat.kelas).trim();
-  });
+  $("#idKelas").value = ingat.kelas;
   $("#idSekolah").value = ingat.sekolah;
   $("#idErr").style.display = "none";
   dIdent.showModal();
@@ -320,8 +377,7 @@ $("#ccMain").onclick = () => {
 // setelah identitas diisi → buka gamenya di tab baru
 $("#idMulai").onclick = () => {
   const nama = $("#idNama").value.trim();
-  const kelasEl = $("input[name=idKelas]:checked");
-  const kelas = kelasEl ? kelasEl.value : "";
+  const kelas = $("#idKelas").value.trim();
   const sekolah = $("#idSekolah").value.trim();
   if (!nama || !kelas || !sekolah) {
     $("#idErr").style.display = "block";
@@ -340,10 +396,50 @@ $("#idMulai").onclick = () => {
   dIdent.close();
 };
 
-// panah geser (desktop)
+// geser kartu: roda mouse / trackpad ke samping, jari di layar HP (native)
 const rail = $("#rail");
-$(".nav.l").onclick = () => rail.scrollBy({ left: -300 });
-$(".nav.r").onclick = () => rail.scrollBy({ left: 300 });
+let kunciRoda = 0;
+
+// posisi scroll supaya tiap kartu pas di tengah layar
+function posisiKartu() {
+  const maks = rail.scrollWidth - rail.clientWidth;
+  return [...rail.querySelectorAll(".card")].map((k) => {
+    const ke = k.offsetLeft + k.offsetWidth / 2 - rail.clientWidth / 2;
+    return Math.max(0, Math.min(maks, ke));
+  });
+}
+
+function geserSatu(arah) {
+  const titik = posisiKartu();
+  if (!titik.length) return;
+  const sekarang = rail.scrollLeft;
+  let idx = 0;
+  titik.forEach((t, i) => {
+    if (Math.abs(t - sekarang) < Math.abs(titik[idx] - sekarang)) idx = i;
+  });
+  const tujuan = titik[Math.max(0, Math.min(titik.length - 1, idx + arah))];
+  rail.scrollTo({ left: tujuan, behavior: "smooth" });
+}
+
+rail.addEventListener(
+  "wheel",
+  (e) => {
+    // roda vertikal pun dipakai untuk geser ke samping
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!delta) return;
+    const sisa = rail.scrollWidth - rail.clientWidth - rail.scrollLeft;
+    const bisa = delta > 0 ? sisa > 1 : rail.scrollLeft > 1;
+    if (!bisa) return; // di ujung: biarkan halaman yang bergulir
+
+    e.preventDefault();
+    const sekarang = Date.now();
+    if (sekarang < kunciRoda) return; // satu gerakan = satu kartu
+    kunciRoda = sekarang + 320;
+
+    geserSatu(delta > 0 ? 1 : -1);
+  },
+  { passive: false }
+);
 </script>
 <script src="bahan/rank-cermat.js"></script>
 <script src="bahan/bgm.js"></script>
