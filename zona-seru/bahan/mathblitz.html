@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MathBlitz — Latihan Hitung</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#0e1120; --card:#191e35; --card2:#222842; --line:#2e3557;
+    --txt:#eef1ff; --dim:#8b93bb; --acc:#6c8cff; --ok:#3ddc97; --bad:#ff6b6b;
+  }
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(900px 500px at 50% -10%,#243066 0%,var(--bg) 60%);
+    color:var(--txt);min-height:100dvh;display:flex;justify-content:center;
+    touch-action:manipulation;
+  }
+  #app{width:100%;max-width:440px;padding:18px 16px 24px;display:flex;flex-direction:column}
+  .screen{display:none;flex-direction:column;gap:12px;flex:1;animation:in .25s ease}
+  .screen.active{display:flex}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  h1{font-size:30px;letter-spacing:-.5px}
+  h1 span{color:var(--acc)}
+  .sub{color:var(--dim);font-size:14px;margin-top:4px}
+  .head{margin:6px 0 8px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+  .card.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .label{font-size:13px;font-weight:600;margin-bottom:10px}
+  .card.row .label{margin:0}
+  .hint{color:var(--dim);font-weight:400;font-size:12px}
+
+  /* isian identitas */
+  .field{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;
+         color:var(--txt);font:600 14px system-ui,sans-serif;padding:11px 13px;margin-top:8px;outline:none}
+  .field:focus{border-color:var(--acc)}
+  .err{display:none;color:var(--bad);font-size:12px;font-weight:600;margin-top:8px}
+  .err.on{display:block}
+  .rankbox{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;
+           padding:12px;text-align:center;font-size:14px;font-weight:600;color:var(--acc)}
+  .rankbox.on{display:block}
+
+  /* pilihan operasi */
+  .ops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .op{background:var(--card2);border:2px solid transparent;border-radius:14px;color:var(--dim);
+      padding:12px 4px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:2px;align-items:center}
+  .op b{font-size:24px;line-height:1}
+  .op span{font-size:11px}
+  .op.on{border-color:var(--acc);color:#fff;background:#2b3566;box-shadow:0 0 0 4px #6c8cff22}
+  .op:active{transform:scale(.95)}
+
+  .seg{display:flex;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+  .seg button{flex:1;background:none;border:0;color:var(--dim);padding:9px 4px;border-radius:9px;
+              font-size:13px;font-weight:600;cursor:pointer}
+  .seg button.on{background:var(--acc);color:#fff}
+
+  .switch{width:50px;height:29px;border-radius:99px;background:var(--card2);border:1px solid var(--line);
+          position:relative;cursor:pointer;flex:none;transition:.2s}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;
+                 background:var(--dim);transition:.2s}
+  .switch.on{background:var(--acc);border-color:var(--acc)}
+  .switch.on::after{left:24px;background:#fff}
+
+  .primary{background:linear-gradient(135deg,#6c8cff,#9b6cff);border:0;color:#fff;font-size:17px;
+           font-weight:700;padding:16px;border-radius:16px;cursor:pointer;margin-top:auto}
+  .primary:disabled{opacity:.4}
+  .primary:active{transform:scale(.98)}
+  .ghost{background:var(--card);border:1px solid var(--line);color:var(--txt);padding:14px;
+         border-radius:16px;font-weight:600;cursor:pointer}
+  .link{background:none;border:0;color:var(--acc);font-size:13px;font-weight:600;cursor:pointer;
+        padding:8px;align-self:center}
+
+  /* play */
+  .topbar{display:flex;align-items:center;gap:10px}
+  .icon{background:var(--card);border:1px solid var(--line);color:var(--dim);width:36px;height:36px;
+        border-radius:10px;cursor:pointer;font-size:15px;flex:none;display:flex;align-items:center;
+        justify-content:center;transition:.15s}
+  .icon:active{transform:scale(.92)}
+  .icon.sound-on{color:var(--acc);border-color:#6c8cff55}
+  .progress{flex:1;height:8px;background:var(--card);border-radius:99px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c8cff,#9b6cff);
+              border-radius:99px;transition:.3s}
+  .counter{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .stats{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);padding:0 2px}
+  .stats b{color:var(--txt);font-size:14px}
+
+  .qcard{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px 16px;
+         text-align:center;transition:.2s}
+  .qcard.ok{border-color:var(--ok);background:#16342a}
+  .qcard.bad{border-color:var(--bad);background:#3a1c26;animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .q{font-size:40px;font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums}
+  .answer{margin-top:12px;font-size:34px;font-weight:700;color:var(--acc);min-height:44px;
+          border-bottom:3px solid var(--line);display:inline-block;min-width:130px;
+          font-variant-numeric:tabular-nums}
+  .answer .ph{color:#39406b}
+  .fb{min-height:20px;font-size:13px;font-weight:600;margin-top:8px}
+  .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+
+  .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:4px}
+  .key{background:var(--card2);border:1px solid var(--line);color:var(--txt);font-size:26px;
+       font-weight:600;padding:16px 0;border-radius:16px;cursor:pointer;transition:transform .08s}
+  .key:active{transform:scale(.93);background:#333c6b}
+  .key.act{font-size:20px;color:var(--dim)}
+  .key.go{background:linear-gradient(135deg,#6c8cff,#9b6cff);border:0;color:#fff}
+  .keypad.pop .key{animation:pop .22s ease}
+  @keyframes pop{from{opacity:.2;transform:scale(.85)}to{opacity:1;transform:none}}
+
+  /* result */
+  .bigscore{text-align:center;margin:6px 0}
+  .bigscore b{font-size:64px;color:var(--acc)}
+  .bigscore small{display:block;font-size:12px;color:var(--dim);margin-top:-4px}
+  .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+  .rgrid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px}
+  .rgrid b{display:block;font-size:18px} .rgrid small{color:var(--dim);font-size:11px}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;
+          max-height:190px;overflow:auto;font-size:14px}
+  .review h4{font-size:12px;color:var(--dim);margin-bottom:8px}
+  .review p{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
+  .review s{color:var(--bad)} .review em{color:var(--ok);font-style:normal;font-weight:600}
+  h2{text-align:center;font-size:22px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ========== SETUP ========== -->
+  <section class="screen active" id="setup">
+    <div class="head">
+      <div>
+        <h1>Math<span>Blitz</span></h1>
+        <p class="sub">Pilih operasinya sesukamu, terus gas 🚀</p>
+      </div>
+      <button class="icon sound-on" id="soundBtnSetup" title="Suara Efek" aria-label="Toggle Suara">🔊</button>
+    </div>
+
+    <div class="card">
+      <div class="label">Operasi <span class="hint">— boleh satu, boleh semua</span></div>
+      <div class="ops" id="ops">
+        <button class="op" data-op="add"><b>+</b><span>Tambah</span></button>
+        <button class="op" data-op="sub"><b>−</b><span>Kurang</span></button>
+        <button class="op" data-op="mul"><b>×</b><span>Kali</span></button>
+        <button class="op" data-op="div"><b>÷</b><span>Bagi</span></button>
+      </div>
+      <button class="link" id="allOps">Pilih semua / hapus semua</button>
+    </div>
+
+    <div class="card">
+      <div class="label">Level</div>
+      <div class="seg" id="level">
+        <button data-v="easy">Mudah</button>
+        <button data-v="med">Sedang</button>
+        <button data-v="hard">Sulit</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="label">Jumlah soal</div>
+      <div class="seg" id="total">
+        <button data-v="10">10</button>
+        <button data-v="20">20</button>
+        <button data-v="30">30</button>
+      </div>
+    </div>
+
+    <div class="card row">
+      <div>
+        <div class="label">Acak keypad tiap soal</div>
+        <div class="hint">Posisi angka pindah terus biar nggak dihafal</div>
+      </div>
+      <button class="switch on" id="shuffleTgl" role="switch" aria-label="Acak keypad"></button>
+    </div>
+
+    <div class="card">
+      <div class="label">Identitas pemain <span class="hint">— buat masuk ranking</span></div>
+      <input class="field" id="inNama" type="text" maxlength="40" placeholder="Nama" autocomplete="name">
+      <input class="field" id="inKelas" type="text" maxlength="10" placeholder="Kelas (contoh: 5A)" autocomplete="off">
+      <input class="field" id="inSekolah" type="text" maxlength="60" placeholder="Asal sekolah" autocomplete="organization">
+      <div class="err" id="idErr">Nama, kelas, dan asal sekolah harus diisi dulu ya.</div>
+    </div>
+
+    <button class="primary" id="startBtn">Mulai</button>
+  </section>
+
+  <!-- ========== PLAY ========== -->
+  <section class="screen" id="play">
+    <div class="topbar">
+      <button class="icon" id="quitBtn">✕</button>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="counter" id="counter">1/10</div>
+      <button class="icon sound-on" id="soundBtnPlay" title="Suara Efek" aria-label="Toggle Suara">🔊</button>
+    </div>
+    <div class="stats">
+      <div>Skor <b id="score">0</b></div>
+      <div>Streak <b id="streak">0</b>🔥</div>
+      <div>Waktu <b id="time">0:00</b></div>
+    </div>
+
+    <div class="qcard" id="qcard">
+      <div class="q" id="question">7 × 8</div>
+      <div class="answer" id="answer"><span class="ph">?</span></div>
+      <div class="fb" id="fb"></div>
+    </div>
+
+    <div class="keypad" id="keypad"></div>
+    <button class="link" id="skipBtn">Lewati soal →</button>
+  </section>
+
+  <!-- ========== RESULT ========== -->
+  <section class="screen" id="result">
+    <h2 id="rTitle">Selesai! 🎉</h2>
+    <div class="bigscore">
+      <b id="rScore">0</b>
+      <small id="rDetail">0 dari 10 soal benar</small>
+    </div>
+    <div class="rgrid">
+      <div><b id="rAcc">0%</b><small>Akurasi</small></div>
+      <div><b id="rTime">0:00</b><small>Waktu</small></div>
+      <div><b id="rStreak">0</b><small>Streak terbaik</small></div>
+    </div>
+    <div class="rankbox" id="rankResult"></div>
+    <div class="review" id="review"></div>
+    <button class="primary" id="againBtn">Main lagi</button>
+    <button class="ghost" id="backBtn">Ubah pengaturan</button>
+  </section>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const shuffle = arr => { for(let i=arr.length-1;i>0;i--){const j=rnd(0,i);[arr[i],arr[j]]=[arr[j],arr[i]];} return arr; };
+
+/* ---------- Futuristic Web Audio Synthesizer (Zero External Files) ---------- */
+const SFX = (() => {
+  let ctx = null;
+  let muted = localStorage.getItem('mathblitz_mute') === '1';
+
+  function getCtx() {
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+
+  function tone(freqStart, freqEnd, dur, type = 'sine', vol = 0.14, delay = 0) {
+    if (muted) return;
+    const c = getCtx();
+    if (!c) return;
+    const t0 = c.currentTime + delay;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freqStart, t0);
+    if (freqEnd !== freqStart) {
+      osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t0 + dur);
+    }
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(vol, t0 + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.01);
+  }
+
+  function syncIcons() {
+    ['#soundBtnSetup', '#soundBtnPlay'].forEach(sel => {
+      const el = $(sel);
+      if (!el) return;
+      el.textContent = muted ? '🔇' : '🔊';
+      el.classList.toggle('sound-on', !muted);
+    });
+  }
+
+  return {
+    isMuted: () => muted,
+    toggle() {
+      muted = !muted;
+      localStorage.setItem('mathblitz_mute', muted ? '1' : '0');
+      syncIcons();
+      if (!muted) this.ui();
+    },
+    syncIcons,
+    // Modern crystalline sci-fi tap untuk angka keypad
+    tap(num = 5) {
+      const base = 680 + (Number(num) || 0) * 24;
+      tone(base, base * 1.32, 0.055, 'sine', 0.15, 0);
+      tone(base * 2, base * 2.1, 0.03, 'triangle', 0.05, 0.005);
+    },
+    // Chirp halus untuk tombol UI / toggle
+    ui() {
+      tone(540, 820, 0.06, 'triangle', 0.11, 0);
+    },
+    // Chirp menurun untuk hapus (backspace)
+    del() {
+      tone(520, 290, 0.075, 'triangle', 0.13, 0);
+    },
+    // Arpeggio synth naik (pitch ikut naik sesuai streak!)
+    correct(streak = 1) {
+      const boost = Math.min(streak - 1, 8) * 28;
+      tone(523.25 + boost, 523.25 + boost, 0.09, 'triangle', 0.14, 0);
+      tone(659.25 + boost, 659.25 + boost, 0.09, 'triangle', 0.14, 0.055);
+      tone(1046.5 + boost, 1174.66 + boost, 0.18, 'sine', 0.16, 0.11);
+    },
+    // Low-pass buzz pendek saat salah/skip
+    wrong() {
+      tone(190, 120, 0.16, 'sawtooth', 0.11, 0);
+      tone(145, 95, 0.18, 'triangle', 0.12, 0.06);
+    },
+    // Fanfare synth selesai
+    finish() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, idx) => {
+        tone(f, f * 1.01, idx === 3 ? 0.32 : 0.11, 'triangle', 0.15, idx * 0.08);
+      });
+    }
+  };
+})();
+
+// Tombol suara di game ini mengatur efek suara SEKALIGUS musik latar.
+function toggleSuara(){
+  SFX.toggle();
+  if (window.BGM) BGM.setMuted(SFX.isMuted());
+}
+$('#soundBtnSetup').onclick = toggleSuara;
+$('#soundBtnPlay').onclick = toggleSuara;
+SFX.syncIcons();
+
+/* ---------- pengaturan ---------- */
+const S = { ops:new Set(['add','mul']), level:'easy', total:10, shuffle:true };
+const CFG = {
+  easy:{max:20,  mulA:[2,9],  mulB:[2,5],  divD:[2,5],  divQ:[2,5]},
+  med: {max:99,  mulA:[2,12], mulB:[2,9],  divD:[2,9],  divQ:[2,12]},
+  hard:{max:999, mulA:[3,20], mulB:[3,20], divD:[3,15], divQ:[3,20]}
+};
+const SYM = {add:'+', sub:'−', mul:'×', div:'÷'};
+
+try{ const saved = JSON.parse(localStorage.getItem('mathblitz')||'null');
+  if(saved){ S.ops=new Set(saved.ops); S.level=saved.level; S.total=saved.total; S.shuffle=saved.shuffle; }
+}catch(e){}
+
+function paintSetup(){
+  document.querySelectorAll('.op').forEach(b=>b.classList.toggle('on',S.ops.has(b.dataset.op)));
+  document.querySelectorAll('#level button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.level));
+  document.querySelectorAll('#total button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.total));
+  $('#shuffleTgl').classList.toggle('on',S.shuffle);
+  $('#startBtn').disabled = S.ops.size===0;
+  $('#startBtn').textContent = S.ops.size ? `Mulai (${[...S.ops].map(o=>SYM[o]).join(' ')})` : 'Pilih minimal 1 operasi';
+  localStorage.setItem('mathblitz',JSON.stringify({ops:[...S.ops],level:S.level,total:S.total,shuffle:S.shuffle}));
+}
+document.querySelectorAll('.op').forEach(b=>b.onclick=()=>{
+  SFX.ui();
+  const o=b.dataset.op; S.ops.has(o)?S.ops.delete(o):S.ops.add(o); paintSetup();
+});
+$('#allOps').onclick=()=>{ SFX.ui(); S.ops = S.ops.size===4 ? new Set() : new Set(['add','sub','mul','div']); paintSetup(); };
+$('#level').onclick=e=>{ if(e.target.dataset.v){ SFX.ui(); S.level=e.target.dataset.v; paintSetup(); } };
+$('#total').onclick=e=>{ if(e.target.dataset.v){ SFX.ui(); S.total=+e.target.dataset.v; paintSetup(); } };
+$('#shuffleTgl').onclick=()=>{ SFX.ui(); S.shuffle=!S.shuffle; paintSetup(); };
+paintSetup();
+
+/* ---------- identitas pemain (buat ranking) ---------- */
+const ID = { nama:'', kelas:'', sekolah:'' };
+try{
+  const ingat = (window.CCRank && CCRank.ambilIdentitas()) || {nama:'',kelas:'',sekolah:''};
+  $('#inNama').value = ingat.nama || '';
+  $('#inKelas').value = ingat.kelas || '';
+  $('#inSekolah').value = ingat.sekolah || '';
+}catch(e){}
+
+function bacaIdentitas(){
+  ID.nama = $('#inNama').value.trim();
+  ID.kelas = $('#inKelas').value.trim();
+  ID.sekolah = $('#inSekolah').value.trim();
+  const kurang = !ID.nama || !ID.kelas || !ID.sekolah;
+  $('#idErr').classList.toggle('on', kurang);
+  if (!kurang && window.CCRank) CCRank.simpanIdentitas(ID.nama, ID.sekolah, ID.kelas);
+  return !kurang;
+}
+
+function simpanSkor(){
+  const kotak = $('#rankResult');
+  if (!window.MathRank) { kotak.classList.remove('on'); return; }
+  kotak.classList.add('on');
+  kotak.textContent = 'Menyimpan skor ke papan peringkat…';
+  MathRank.simpan({
+    nama: ID.nama, kelas: ID.kelas, sekolah: ID.sekolah,
+    skor: G.score, benar: G.correct, salah: S.total - G.correct,
+    timeout: 0, total: S.total, waktu: Math.round((Date.now() - G.t0)/1000)
+  }, (posisi) => {
+    kotak.textContent = posisi <= 3
+      ? `🏆 Hebat! Kamu peringkat #${posisi} di ${MathRank.labelPeriode()}`
+      : `Peringkat #${posisi} di ${MathRank.labelPeriode()} — ayo coba lagi! 💪`;
+  });
+}
+
+/* ---------- bikin soal ---------- */
+function makeQ(){
+  const c=CFG[S.level], pool=[...S.ops];
+  let q, tries=0;
+  do{
+    const op=pool[rnd(0,pool.length-1)]; let a,b,ans;
+    if(op==='add'){ a=rnd(1,c.max); b=rnd(1,c.max); ans=a+b; }
+    if(op==='sub'){ a=rnd(1,c.max); b=rnd(1,a);     ans=a-b; }   // hasil nggak minus
+    if(op==='mul'){ a=rnd(...c.mulA); b=rnd(...c.mulB); ans=a*b; }
+    if(op==='div'){ b=rnd(...c.divD); ans=rnd(...c.divQ); a=b*ans; } // selalu habis dibagi
+    q={a,b,op,ans,text:`${a} ${SYM[op]} ${b}`};
+  } while(G.lastText===q.text && ++tries<12);
+  G.lastText=q.text;
+  return q;
+}
+
+/* ---------- state main ---------- */
+const G = {};
+function go(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); $('#'+id).classList.add('active'); }
+
+$('#startBtn').onclick = () => { SFX.ui(); start(); };
+$('#againBtn').onclick = () => { SFX.ui(); start(); };
+$('#backBtn').onclick = ()=>{ SFX.ui(); clearInterval(G.timer); go('setup'); };
+$('#quitBtn').onclick = ()=>{ SFX.del(); clearInterval(G.timer); go('setup'); };
+
+function start(){
+  if (!bacaIdentitas()) return; // nama/kelas/sekolah wajib, biar skor bisa masuk ranking
+  Object.assign(G,{idx:0,score:0,correct:0,streak:0,best:0,input:'',lock:false,wrongs:[],lastText:'',t0:Date.now()});
+  go('play'); buildKeypad(); nextQ();
+  clearInterval(G.timer);
+  G.timer=setInterval(()=>{ $('#time').textContent=fmt(Date.now()-G.t0); },500);
+}
+const fmt = ms => { const s=Math.floor(ms/1000); return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; };
+
+function nextQ(){
+  if(G.idx>=S.total) return finish();
+  G.q=makeQ(); G.input=''; G.lock=false;
+  $('#question').textContent=G.q.text;
+  $('#qcard').className='qcard'; $('#fb').textContent=''; $('#fb').className='fb';
+  $('#counter').textContent=`${G.idx+1}/${S.total}`;
+  $('#bar').style.width=(G.idx/S.total*100)+'%';
+  $('#score').textContent=G.score; $('#streak').textContent=G.streak;
+  drawAnswer();
+  if(S.shuffle) buildKeypad();
+}
+function drawAnswer(){
+  $('#answer').innerHTML = G.input==='' ? '<span class="ph">?</span>' : G.input;
+}
+
+/* ---------- keypad acak ---------- */
+function buildKeypad(){
+  const digits=shuffle([0,1,2,3,4,5,6,7,8,9]);
+  const slots=[]; let d=0;
+  for(let i=0;i<12;i++){
+    if(i===9) slots.push({t:'del',label:'⌫'});
+    else if(i===11) slots.push({t:'ok',label:'OK'});
+    else slots.push({t:'num',label:digits[d++]});
+  }
+  const kp=$('#keypad'); kp.innerHTML='';
+  slots.forEach(s=>{
+    const b=document.createElement('button');
+    b.className='key'+(s.t==='del'?' act':'')+(s.t==='ok'?' go':'');
+    b.textContent=s.label;
+    b.onclick=()=>press(s.t,s.label);
+    kp.appendChild(b);
+  });
+  kp.classList.remove('pop'); void kp.offsetWidth; kp.classList.add('pop');
+}
+
+function press(t,v){
+  if(G.lock) return;
+  if(t==='num'){
+    SFX.tap(v);
+    if(G.input.length<5) G.input = (G.input==='0'?'':G.input)+v;
+    drawAnswer();
+  }
+  if(t==='del'){
+    SFX.del();
+    G.input=G.input.slice(0,-1);
+    drawAnswer();
+  }
+  if(t==='ok') submit();
+}
+$('#skipBtn').onclick=()=>{ if(!G.lock){ G.input=''; submit(true); } };
+
+function submit(skip=false){
+  if(G.lock) return;
+  if(G.input===''&&!skip){
+    SFX.del();
+    $('#answer').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],150);
+    return;
+  }
+  G.lock=true;
+  const right = !skip && Number(G.input)===G.q.ans;
+  if(right){
+    G.correct++;
+    G.streak++;
+    G.best = Math.max(G.best, G.streak);
+    // Streak 1 -> bonus 1 (total +2), Streak 2 -> bonus 3 (total +4), Streak 3 -> bonus 4 (total +5), dst.
+    const streakBonus = G.streak === 1 ? 1 : (1 + G.streak);
+    const earned = 1 + streakBonus;
+    G.score += earned;
+
+    SFX.correct(G.streak);
+    $('#qcard').classList.add('ok');
+    $('#fb').textContent = `Benar! +${earned} poin (Bonus Streak +${streakBonus} 🔥)`;
+    $('#fb').classList.add('ok');
+  }else{
+    G.streak=0;
+    SFX.wrong();
+    G.wrongs.push({text:G.q.text, ans:G.q.ans, you:skip?'—':G.input});
+    $('#qcard').classList.add('bad');
+    $('#fb').textContent=`Jawabannya ${G.q.ans}`;
+    $('#fb').classList.add('bad');
+  }
+  $('#score').textContent=G.score; $('#streak').textContent=G.streak;
+  G.idx++;
+  $('#bar').style.width=(G.idx/S.total*100)+'%';
+  setTimeout(nextQ, right?550:1100);
+}
+
+/* ---------- hasil ---------- */
+function finish(){
+  clearInterval(G.timer);
+  SFX.finish();
+  const acc=Math.round(G.correct/S.total*100);
+  $('#rScore').textContent=G.score;
+  $('#rDetail').textContent=`${G.correct} dari ${S.total} soal benar`;
+  $('#rAcc').textContent=acc+'%';
+  $('#rTime').textContent=fmt(Date.now()-G.t0);
+  $('#rStreak').textContent=G.best;
+  $('#rTitle').textContent = acc===100?'Perfect! 🏆' : acc>=80?'Mantap! 🔥' : acc>=50?'Lumayan 💪' : 'Ayo coba lagi 🙂';
+  simpanSkor();
+  $('#review').innerHTML = G.wrongs.length
+    ? '<h4>Yang perlu diulang</h4>'+G.wrongs.map(w=>`<p><span>${w.text} = <em>${w.ans}</em></span><s>kamu: ${w.you}</s></p>`).join('')
+    : '<h4>Nggak ada yang salah. Rapi banget 👌</h4>';
+  go('result');
+}
+
+/* ---------- keyboard fisik (desktop) ---------- */
+addEventListener('keydown',e=>{
+  if(!$('#play').classList.contains('active')) return;
+  if(/^[0-9]$/.test(e.key)) press('num',e.key);
+  else if(e.key==='Backspace'){ e.preventDefault(); press('del'); }
+  else if(e.key==='Enter') press('ok');
+});
+</script>
+<script src="rank-cermat.js"></script>
+<script src="bgm.js" data-lagu="bgm2.mp3" data-tombol="tidak"></script>
+</body>
+</html>

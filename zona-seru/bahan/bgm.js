@@ -2,14 +2,23 @@
    Musik latar Zona Seru — satu file untuk semua halaman.
    Pasang di halaman lain cukup: <script src="bgm.js"></script>
    (dari halaman menu: <script src="bahan/bgm.js"></script>)
-   File lagunya: bgm.mp3, di folder yang sama dengan file ini.
+
+   Pilih lagu per halaman lewat atribut data-lagu:
+     <script src="bgm.js" data-lagu="bgm2.mp3"></script>
+   Kalau tidak ditulis, otomatis memakai bgm.mp3.
+   Lagu ada di folder yang sama dengan file ini.
+
+   Halaman yang sudah punya tombol suara sendiri bisa mematikan
+   tombol musik melayang: data-tombol="tidak".
    ============================================================ */
 (function () {
   var me = document.currentScript || document.querySelector('script[src*="bgm.js"]');
   if (!me) return;
 
-  var url = new URL("bgm.mp3", me.src).href; // cari bgm.mp3 di sebelah file ini
+  var lagu = (me.dataset && me.dataset.lagu) || "bgm.mp3";
+  var url = new URL(lagu, me.src).href;       // cari lagu di sebelah file ini
   var KEY = "zona-seru-muted";                // ingat pilihan siswa (ingat: browser, bukan server)
+  var pakaiTombol = !(me.dataset && me.dataset.tombol === "tidak");
 
   var audio = new Audio(url);
   audio.loop = true;
@@ -31,12 +40,16 @@
     "@media(max-width:520px){#bgm-btn{width:46px;height:46px;font-size:1.2rem}}";
   document.head.appendChild(style);
 
-  var btn = document.createElement("button");
-  btn.id = "bgm-btn";
-  btn.type = "button";
-  document.body.appendChild(btn);
+  var btn = null;
+  if (pakaiTombol) {
+    btn = document.createElement("button");
+    btn.id = "bgm-btn";
+    btn.type = "button";
+    document.body.appendChild(btn);
+  }
 
   function paint() {
+    if (!btn) return;
     btn.textContent = muted ? "🔇" : "🔊";
     btn.setAttribute("aria-label", muted ? "Nyalakan musik" : "Matikan musik");
     btn.title = muted ? "Nyalakan musik" : "Matikan musik";
@@ -46,6 +59,14 @@
     if (muted) return;
     var p = audio.play();
     if (p && p.catch) p.catch(function () { /* diblokir browser: nanti nyala sendiri saat klik pertama */ });
+  }
+
+  function setMuted(v) {
+    muted = !!v;
+    try { localStorage.setItem(KEY, muted ? "1" : "0"); } catch (err) {}
+    if (muted) audio.pause(); else play();
+    paint();
+    return muted;
   }
 
   // Browser (terutama Chrome) hanya mengizinkan suara SETELAH ada klik.
@@ -68,13 +89,21 @@
   });
   window.addEventListener("pagehide", function () { audio.pause(); });
 
-  btn.addEventListener("click", function (e) {
-    e.stopPropagation();
-    muted = !muted;
-    try { localStorage.setItem(KEY, muted ? "1" : "0"); } catch (err) {}
-    if (muted) audio.pause(); else play();
-    paint();
-  });
+  if (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setMuted(!muted);
+    });
+  }
+
+  // Halaman yang menyembunyikan tombol melayang tetap bisa mengatur musik.
+  window.BGM = {
+    isMuted: function () { return muted; },
+    setMuted: setMuted,
+    toggle: function () { return setMuted(!muted); },
+    play: play,
+    pause: function () { audio.pause(); }
+  };
 
   paint();
   play(); // coba sekali; kalau diblokir, tidak apa-apa (nyala saat klik pertama)
