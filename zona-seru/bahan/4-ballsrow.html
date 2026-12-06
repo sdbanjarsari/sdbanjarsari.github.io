@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect 4 - SDN Banjarsari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palet Soft Blue Pastel ala Retro Window */
+            --bg-cream: #fdfbf7;
+            --bg-grid: #f1f5fc;
+            --pastel-blue-light: #e4effc;
+            --pastel-blue: #b8d4fa;
+            --pastel-blue-dark: #8ab4f8;
+            --border-navy: #5c769d;
+            --text-dark: #3d4f6b;
+            
+            /* Warna Koin Pastel */
+            --p1: #ff9aa2; /* Soft Pink/Coral */
+            --p2: #ffdf8e; /* Soft Butter Yellow */
+            --p3: #a8e6cf; /* Soft Mint Green */
+            --p4: #c7ceea; /* Soft Lavender */
+            
+            --cell-size: 48px;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            background-color: var(--bg-cream);
+            background-image: 
+                linear-gradient(to right, rgba(184, 212, 250, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(184, 212, 250, 0.25) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        /* Retro Window Container */
+        .retro-window {
+            background-color: #ffffff;
+            border: 2.5px solid var(--border-navy);
+            border-radius: 16px;
+            box-shadow: 6px 6px 0px var(--pastel-blue);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            max-width: 100%;
+        }
+
+        /* Window Title Bar */
+        .window-header {
+            background-color: var(--pastel-blue);
+            border-bottom: 2.5px solid var(--border-navy);
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .window-title {
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dark);
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .win-btn {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--border-navy);
+            border-radius: 6px;
+            background-color: var(--bg-cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--border-navy);
+        }
+
+        .win-btn.close {
+            background-color: #ffc2c7;
+        }
+
+        /* ================= OPENING SCREEN ================= */
+        #opening-screen {
+            width: 440px;
+            max-width: 95vw;
+            text-align: center;
+            animation: fadeInScale 0.5s ease-out;
+        }
+
+        .opening-body {
+            padding: 32px 24px;
+            background: linear-gradient(180deg, #ffffff 0%, var(--pastel-blue-light) 100%);
+        }
+
+        .game-badge {
+            display: inline-block;
+            background-color: #fff3cd;
+            border: 2px solid var(--border-navy);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 2px 2px 0px var(--pastel-blue);
+        }
+
+        .opening-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .opening-subtitle {
+            font-size: 0.95rem;
+            color: #6b82a6;
+            margin-bottom: 24px;
+        }
+
+        /* Tombol Utama Play */
+        .btn-pastel {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--pastel-blue);
+            color: var(--text-dark);
+            border: 2.5px solid var(--border-navy);
+            border-radius: 12px;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--border-navy);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-pastel:hover {
+            transform: translateY(-2px);
+            background-color: #a6cbff;
+            box-shadow: 0 6px 0 var(--border-navy);
+        }
+
+        .btn-pastel:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--border-navy);
+        }
+
+        /* Pilihan Mode Pemain */
+        #mode-selection {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+            animation: slideUpSoft 0.4s ease-out;
+        }
+
+        .mode-btn {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #ffffff;
+            border: 2px solid var(--border-navy);
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+            box-shadow: 3px 3px 0px var(--pastel-blue);
+        }
+
+        .mode-btn:hover {
+            background-color: var(--pastel-blue-light);
+            transform: translateX(4px);
+        }
+
+        .mode-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .mini-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-navy);
+        }
+
+        /* ================= GAME SCREEN ================= */
+        #game-screen {
+            display: none;
+            animation: fadeInScale 0.45s ease-out;
+        }
+
+        .game-body {
+            padding: 20px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 16px;
+            background-color: var(--pastel-blue-light);
+            border: 2px solid var(--border-navy);
+            border-radius: 12px;
+            padding: 10px 16px;
+            gap: 12px;
+        }
+
+        #turn-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .indicator-dot {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--border-navy);
+            transition: all 0.4s ease;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            font-family: 'Quicksand', sans-serif;
+            padding: 7px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            border: 2px solid var(--border-navy);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 2px 2px 0px var(--pastel-blue);
+        }
+
+        .btn-small:hover {
+            background-color: #fff4d4;
+            transform: translateY(-1px);
+        }
+
+        .btn-small:active {
+            transform: translateY(1px);
+            box-shadow: none;
+        }
+
+        /* Board Styling - Soft Pastel Blue */
+        .board-container {
+            background-color: var(--pastel-blue);
+            border: 3px solid var(--border-navy);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.6), 0 6px 0 var(--pastel-blue-dark);
+            display: grid;
+            grid-template-columns: repeat(12, var(--cell-size));
+            grid-template-rows: repeat(7, var(--cell-size));
+            gap: 9px;
+            position: relative;
+        }
+
+        .cell {
+            width: var(--cell-size);
+            height: var(--cell-size);
+            background-color: var(--bg-cream);
+            border: 2px solid rgba(92, 118, 157, 0.35);
+            border-radius: 50%;
+            box-shadow: inset 0 3px 6px rgba(92, 118, 157, 0.18);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .cell:hover {
+            background-color: #ffffff;
+        }
+
+        .cell:hover::after {
+            content: '';
+            position: absolute;
+            width: 75%;
+            height: 75%;
+            border-radius: 50%;
+            background-color: rgba(138, 180, 248, 0.25);
+            transition: opacity 0.2s ease;
+        }
+
+        /* Pieces - Soft Pastel */
+        .piece {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2.5px solid var(--border-navy);
+            box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.08), inset 0 3px 4px rgba(255, 255, 255, 0.7);
+            /* Animasi jatuh yang jauh lebih lembut & empuk */
+            animation: softDrop 0.65s cubic-bezier(0.22, 1.15, 0.45, 1) forwards;
+        }
+
+        .p1 { background-color: var(--p1); }
+        .p2 { background-color: var(--p2); }
+        .p3 { background-color: var(--p3); }
+        .p4 { background-color: var(--p4); }
+
+        /* Soft Animations */
+        @keyframes softDrop {
+            0% {
+                transform: translateY(-420px) scale(0.92);
+                opacity: 0.4;
+            }
+            65% {
+                transform: translateY(4px) scale(1.02);
+                opacity: 1;
+            }
+            82% {
+                transform: translateY(-6px) scale(0.99);
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes slideUpSoft {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .win-glow {
+            box-shadow: 0 0 16px 4px #ffe680, inset 0 0 8px #ffffff;
+            animation: softPulse 1.2s ease-in-out infinite alternate;
+            z-index: 2;
+        }
+
+        @keyframes softPulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 780px) {
+            :root {
+                --cell-size: 32px;
+            }
+            .board-container { gap: 5px; padding: 8px; }
+            .status-bar { flex-direction: column; text-align: center; }
+            .piece { border-width: 2px; }
+        }
+        @media (max-width: 480px) {
+            :root {
+                --cell-size: 24px;
+            }
+            .board-container { gap: 3px; padding: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= SCREEN 1: OPENING MENU ================= -->
+    <div id="opening-screen" class="retro-window">
+        <div class="window-header">
+            <div class="window-title">☁️ Connect4.exe</div>
+            <div class="window-controls">
+                <div class="win-btn">_</div>
+                <div class="win-btn">□</div>
+                <div class="win-btn close">×</div>
+            </div>
+        </div>
+        <div class="opening-body">
+            <div class="game-badge">✨ SDN Banjarsari Buduran</div>
+            <h1 class="opening-title">Connect Four</h1>
+            <p class="opening-subtitle">Susun 4 koin warna-warni secara berurutan untuk menang!</p>
+
+            <!-- Tombol Play Awal -->
+            <div id="start-btn-wrapper">
+                <button class="btn-pastel" onclick="showModeSelection()">
+                    ▶ Play Game
+                </button>
+            </div>
+
+            <!-- Pilihan Jumlah Pemain (Muncul setelah klik Play) -->
+            <div id="mode-selection">
+                <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; color: var(--border-navy);">
+                    Pilih Mode Permainan:
+                </div>
+                
+                <button class="mode-btn" onclick="startGame('bot')">
+                    <span>🤖 1 Pemain (Lawan Bot)</span>
+                    <div class="mode-dots">
+                        <span class="mini-dot p1"></span>
+                        <span class="mini-dot p2"></span>
+                    </div>
+                </button>
+
+                <button class="mode-btn" onclick="startGame(2)">
+                    <span>👫 2 Pemain</span>
+                    <div class="mode-dots">
+                        <span class="mini-dot p1"></span>
+                        <span class="mini-dot p2"></span>
+                    </div>
+                </button>
+
+                <button class="mode-btn" onclick="startGame(3)">
+                    <span>👨‍👩‍👦 3 Pemain</span>
+                    <div class="mode-dots">
+                        <span class="mini-dot p1"></span>
+                        <span class="mini-dot p2"></span>
+                        <span class="mini-dot p3"></span>
+                    </div>
+                </button>
+
+                <button class="mode-btn" onclick="startGame(4)">
+                    <span>👨‍👩‍👧‍👦 4 Pemain</span>
+                    <div class="mode-dots">
+                        <span class="mini-dot p1"></span>
+                        <span class="mini-dot p2"></span>
+                        <span class="mini-dot p3"></span>
+                        <span class="mini-dot p4"></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCREEN 2: PAPAN PERMAINAN ================= -->
+    <div id="game-screen" class="retro-window">
+        <div class="window-header">
+            <div class="window-title">💌 Connect 4 - <span id="mode-label">Mode</span></div>
+            <div class="window-controls">
+                <button class="win-btn" id="sound-toggle" onclick="toggleSound()" title="Suara" style="cursor:pointer; width:auto; padding:0 6px;">🔊</button>
+                <div class="win-btn close" onclick="backToMenu()" title="Kembali ke Menu" style="cursor:pointer;">×</div>
+            </div>
+        </div>
+
+        <div class="game-body">
+            <div class="status-bar">
+                <div id="turn-indicator">
+                    <span>Giliran:</span>
+                    <div id="current-dot" class="indicator-dot p1"></div>
+                    <span id="current-text">Pemain 1</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-small" onclick="backToMenu()">🏠 Menu</button>
+                    <button class="btn-small" onclick="resetCurrentGame()">🔄 Ulangi</button>
+                </div>
+            </div>
+
+            <div class="board-container" id="board">
+                <!-- Sel di-generate oleh JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ================= WEB AUDIO API (EFEK SUARA LEMBUT) ================= */
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-toggle').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // Suara klik tombol UI yang soft
+        function playClickSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(780, audioCtx.currentTime + 0.08);
+
+            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.08);
+        }
+
+        // Suara koin jatuh ("plop" lembut)
+        function playDropSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(580, audioCtx.currentTime + 0.14);
+
+            gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.16);
+        }
+
+        // Suara menang (melodi arpeggio ceria)
+        function playWinSound() {
+            if (!soundEnabled) return;
+            initAudio();
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            notes.forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                const startTime = audioCtx.currentTime + idx * 0.11;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(0.15, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startTime);
+                osc.stop(startTime + 0.35);
+            });
+        }
+
+        /* ================= LOGIKA GAME & NAVIGASI ================= */
+        const ROWS = 7;
+        const COLS = 12;
+        const WIN_LENGTH = 4;
+
+        const ALL_PLAYERS = [
+            { class: 'p1', name: 'Pemain 1 (Pink)' },
+            { class: 'p2', name: 'Pemain 2 (Kuning)' },
+            { class: 'p3', name: 'Pemain 3 (Mint)' },
+            { class: 'p4', name: 'Pemain 4 (Lavender)' }
+        ];
+
+        let activePlayers = [];
+        let isBotMode = false;
+        let currentModeSetting = 2;
+
+        let boardState = [];
+        let currentPlayerIndex = 0;
+        let gameOver = false;
+        let isAnimating = false;
+
+        const openingScreen = document.getElementById('opening-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const boardElement = document.getElementById('board');
+        const currentDot = document.getElementById('current-dot');
+        const currentText = document.getElementById('current-text');
+
+        function showModeSelection() {
+            playClickSound();
+            document.getElementById('start-btn-wrapper').style.display = 'none';
+            document.getElementById('mode-selection').style.display = 'flex';
+        }
+
+        function backToMenu() {
+            playClickSound();
+            gameScreen.style.display = 'none';
+            openingScreen.style.display = 'block';
+            document.getElementById('start-btn-wrapper').style.display = 'block';
+            document.getElementById('mode-selection').style.display = 'none';
+        }
+
+        function startGame(mode) {
+            playClickSound();
+            currentModeSetting = mode;
+            isBotMode = (mode === 'bot');
+
+            if (isBotMode) {
+                activePlayers = [
+                    { class: 'p1', name: 'Kamu (Pink)' },
+                    { class: 'p2', name: 'Bot Pastel 🤖' }
+                ];
+                document.getElementById('mode-label').textContent = '1P vs Bot';
+            } else {
+                activePlayers = ALL_PLAYERS.slice(0, mode);
+                document.getElementById('mode-label').textContent = `${mode} Pemain`;
+            }
+
+            openingScreen.style.display = 'none';
+            gameScreen.style.display = 'block';
+            initBoard();
+        }
+
+        function resetCurrentGame() {
+            playClickSound();
+            initBoard();
+        }
+
+        function initBoard() {
+            boardState = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+            currentPlayerIndex = 0;
+            gameOver = false;
+            isAnimating = false;
+            boardElement.innerHTML = '';
+            currentDot.style.boxShadow = 'none';
+            updateTurnUI();
+
+            for (let r = 0; r < ROWS; r++) {
+                for (let c = 0; c < COLS; c++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('cell');
+                    cell.dataset.row = r;
+                    cell.dataset.col = c;
+                    cell.addEventListener('click', () => {
+                        // Cegah klik user saat giliran Bot
+                        if (isBotMode && currentPlayerIndex === 1) return;
+                        handleColumnClick(c);
+                    });
+                    boardElement.appendChild(cell);
+                }
+            }
+        }
+
+        function updateTurnUI() {
+            const player = activePlayers[currentPlayerIndex];
+            currentDot.className = `indicator-dot ${player.class}`;
+            currentText.textContent = player.name;
+        }
+
+        function handleColumnClick(col) {
+            if (gameOver || isAnimating) return;
+
+            let targetRow = -1;
+            for (let r = ROWS - 1; r >= 0; r--) {
+                if (boardState[r][col] === null) {
+                    targetRow = r;
+                    break;
+                }
+            }
+
+            if (targetRow === -1) return;
+
+            const player = activePlayers[currentPlayerIndex];
+            boardState[targetRow][col] = player.class;
+            isAnimating = true;
+
+            // Mainkan suara koin jatuh lembut
+            setTimeout(() => playDropSound(), 180);
+
+            const cellIndex = targetRow * COLS + col;
+            const cellElement = boardElement.children[cellIndex];
+            const piece = document.createElement('div');
+            piece.classList.add('piece', player.class);
+            cellElement.appendChild(piece);
+
+            setTimeout(() => {
+                isAnimating = false;
+                if (checkWin(targetRow, col, player.class)) {
+                    gameOver = true;
+                    currentText.textContent = `${player.name} MENANG! 🎉`;
+                    currentDot.style.boxShadow = "0 0 15px 4px #ffe680";
+                    highlightWinningPieces();
+                    playWinSound();
+                    return;
+                } else if (checkDraw()) {
+                    gameOver = true;
+                    currentText.textContent = "Permainan Seri! 🤝";
+                    return;
+                }
+
+                currentPlayerIndex = (currentPlayerIndex + 1) % activePlayers.length;
+                updateTurnUI();
+
+                // Jika mode Bot dan sekarang giliran Bot (index 1)
+                if (isBotMode && currentPlayerIndex === 1 && !gameOver) {
+                    setTimeout(makeBotMove, 500);
+                }
+            }, 600);
+        }
+
+        /* ================= AI BOT SEDERHANA ================= */
+        function makeBotMove() {
+            if (gameOver) return;
+
+            const validCols = [];
+            for (let c = 0; c < COLS; c++) {
+                if (boardState[0][c] === null) validCols.push(c);
+            }
+            if (validCols.length === 0) return;
+
+            // 1. Cek apakah Bot bisa langsung menang di langkah ini
+            for (let col of validCols) {
+                let row = getAvailableRow(col);
+                boardState[row][col] = 'p2';
+                if (checkWin(row, col, 'p2')) {
+                    boardState[row][col] = null;
+                    handleColumnClick(col);
+                    return;
+                }
+                boardState[row][col] = null;
+            }
+
+            // 2. Cek apakah Pemain 1 akan menang, lalu blokir!
+            for (let col of validCols) {
+                let row = getAvailableRow(col);
+                boardState[row][col] = 'p1';
+                if (checkWin(row, col, 'p1')) {
+                    boardState[row][col] = null;
+                    handleColumnClick(col);
+                    return;
+                }
+                boardState[row][col] = null;
+            }
+
+            // 3. Jika tidak ada ancaman mendesak, pilih kolom agak ke tengah atau acak
+            const centerCols = validCols.filter(c => c >= 3 && c <= 8);
+            const chosenPool = centerCols.length > 0 && Math.random() > 0.3 ? centerCols : validCols;
+            const randomCol = chosenPool[Math.floor(Math.random() * chosenPool.length)];
+            handleColumnClick(randomCol);
+        }
+
+        function getAvailableRow(col) {
+            for (let r = ROWS - 1; r >= 0; r--) {
+                if (boardState[r][col] === null) return r;
+            }
+            return -1;
+        }
+
+        /* ================= CEK KEMENANGAN ================= */
+        function checkWin(row, col, playerClass) {
+            const directions = [
+                [0, 1],  // Horizontal
+                [1, 0],  // Vertikal
+                [1, 1],  // Diagonal kanan bawah
+                [1, -1]  // Diagonal kiri bawah
+            ];
+
+            for (let [dr, dc] of directions) {
+                let count = 1;
+                let pieces = [[row, col]];
+
+                for (let i = 1; i < WIN_LENGTH; i++) {
+                    let nr = row + dr * i;
+                    let nc = col + dc * i;
+                    if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS || boardState[nr][nc] !== playerClass) break;
+                    count++;
+                    pieces.push([nr, nc]);
+                }
+
+                for (let i = 1; i < WIN_LENGTH; i++) {
+                    let nr = row - dr * i;
+                    let nc = col - dc * i;
+                    if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS || boardState[nr][nc] !== playerClass) break;
+                    count++;
+                    pieces.push([nr, nc]);
+                }
+
+                if (count >= WIN_LENGTH) {
+                    window.winningPieces = pieces;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function highlightWinningPieces() {
+            if (!window.winningPieces) return;
+            window.winningPieces.forEach(([r, c]) => {
+                const index = r * COLS + c;
+                const piece = boardElement.children[index].querySelector('.piece');
+                if (piece) piece.classList.add('win-glow');
+            });
+        }
+
+        function checkDraw() {
+            return boardState[0].every(cell => cell !== null);
+        }
+    </script>
+</body>
+</html>
