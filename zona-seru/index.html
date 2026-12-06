@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zona Seru</title>
 <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
 <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-straight/css/uicons-solid-straight.css">
 <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-thin-straight/css/uicons-thin-straight.css">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b2350;--bg:#f6f3ff;--paper:#fff;--pink:#ff9fb8;--blue:#8ec5ff;--sun:#ffd86b;--mint:#9be3c4;--violet:#c9b8ff;--peach:#ffc9a3}
+:root{--ink:#2b2350;--bg:#f6f3ff;--paper:#fff;--pink:#ff9fb8;--blue:#8ec5ff;--sun:#ffd86b;--mint:#9be3c4;--violet:#c9b8ff;--peach:#ffc9a3;--teal:#8fd8e8;--lime:#cfe98a;--sky:#a9d6f5;--rose:#ffb3cf}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:500 1rem/1.5 Nunito,system-ui,sans-serif;padding:20px 0 40px}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;margin:0;line-height:1.1}
@@ -24,6 +25,7 @@ header p{margin:6px 0 0;font-size:1.05rem}
 .rail::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(78vw,290px);scroll-snap-align:center;scroll-snap-stop:always;background:var(--c);border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:330px}
 .ico{width:84px;height:84px;border-radius:50%;background:var(--paper);border:3px solid var(--ink);display:grid;place-items:center;font-size:2.4rem}
+.ico img{width:52px;height:52px;object-fit:contain}
 .card h2{font-size:1.9rem;font-weight:800}
 .card p{margin:0;flex:1}
 .btn{font:800 1.1rem "Baloo 2",sans-serif;border:3px solid var(--ink);border-radius:99px;padding:8px 22px;background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
@@ -93,17 +95,40 @@ dialog .sub{margin:4px 0 0}
       <p>Belajar pecahan dengan visual.</p>
       <button class="btn go" data-pecahan>Main</button>
     </article>
-        <article class="card" style="--c:var(--pink)">
+    <article class="card" style="--c:var(--blue)">
+      <div class="ico"><i class="fi fi-rr-mouse-pointer-heart"></i></div>
+      <h2>TIK</h2>
+      <p>Mengenal Komputer &amp; Internet</p>
+      <button class="btn go" data-tik>Main</button>
+    </article>
+    <article class="card" style="--c:var(--teal)">
+      <div class="ico"><i class="fi fi-rr-dice-alt"></i></div>
+      <h2>Letter &amp; Number Shuffle</h2>
+      <p>Alat bantu: acak huruf dan nomor untuk kegiatan <em>random pick</em> di kelas.</p>
+      <button class="btn go" data-shuffle>Buka</button>
+    <article class="card" style="--c:var(--sky)">
+      <div class="ico"><img src="bahan/icon-zona-seru/bad-piggies.svg" alt="Bad Piggies"></div>
+      <h2>Bad Piggies</h2>
+      <p>Susun logika untuk membantu si babi nakal mendapatkan bintang!!</p>
+      <button class="btn go" data-pig>Main</button>
+    </article>
+    <article class="card" style="--c:var(--rose)">
+      <div class="ico"><i class="fi fi-ts-ball-pile"></i></div>
+      <h2>4 Balls in a Row</h2>
+      <p>Susun bola sampai jadi 4 susun secara vertikal, horizontal, dan diagonal.</p>
+      <button class="btn go" data-balls>Main</button>
+    </article>
+    <article class="card" style="--c:var(--lime)">
+      <div class="ico"><i class="fi fi-sr-display-code"></i></div>
+      <h2>Quizz TIK</h2>
+      <p>Uji pemahaman soal komputer dan internet.</p>
+      <button class="btn go" data-kuis="tik">Main</button>
+    </article>
+    <article class="card" style="--c:var(--pink)">
       <div class="ico"><i class="fi fi-sr-english"></i></div>
       <h2>Bahasa Inggris</h2>
       <p>Daily Activities, Meal Time &amp; Taste</p>
       <button class="btn go" data-kuis="inggris">Main</button>
-    </article>
-    <article class="card" style="--c:var(--blue)">
-      <div class="ico"><i class="fi fi-sr-display-code"></i></div>
-      <h2>TIK</h2>
-      <p>Mengenal Komputer &amp; Internet</p>
-      <button class="btn go" data-kuis="tik">Main</button>
     </article>
 
   </div>
@@ -158,6 +183,23 @@ dialog .sub{margin:4px 0 0}
       <button class="btn go" id="mbMain">Main</button>
     </span>
   </div>
+</dialog>
+
+<!-- TIK: peringatan dulu, baru pilih mouse / keyboard -->
+<dialog id="dTik">
+  <h3>🖱️⌨️ Latihan TIK</h3>
+  <p class="sub">Game ini <strong>cuma bisa dimainkan di komputer atau laptop</strong> yang ada mouse dan keyboard-nya. Kalau kamu pakai HP atau tablet, pilih game lain dulu ya.</p>
+  <div class="row"><button class="btn go" id="tikOke">Oke, saya pakai komputer</button></div>
+</dialog>
+
+<dialog id="dTikPilih">
+  <h3>Mau latihan yang mana?</h3>
+  <p class="sub">Pilih salah satu game di bawah.</p>
+  <div class="cats">
+    <button id="tikMouse">🖱️ Klik Mouse</button>
+    <button id="tikKeyboard">⌨️ Tekan Keyboard</button>
+  </div>
+  <div class="row"><button class="btn" data-tutup>Batal</button></div>
 </dialog>
 
 <!-- Isi nama + asal sekolah sebelum main -->
@@ -215,6 +257,13 @@ const CFG = {
   blitz: "mathblitz.html",
   // lab pecahan: bahan/pecahanlab.html
   pecahan: "pecahanlab.html",
+  // game TIK (mouse & keyboard) + alat bantu acak huruf/nomor
+  tikMouse: "tik-klik-mouse.html",
+  tikKeyboard: "tik-keyboard.html",
+  shuffle: "letter-number-shuffle.html",
+  // bad piggies (open source) & 4 balls in a row
+  piggies: "bad-piggies.html",
+  balls: "4-ballsrow.html",
   kategori: [
     ["animal","🐶 Animal"],["building","🏫 Building"],["profession","👩‍🏫 Profession"],["fruit","🍎 Fruit"],
     ["vegetable","🥕 Vegetable"],["food","🍜 Food"],["family-member","👨‍👩‍👧 Family Member"],["countries","🌏 Countries"]
@@ -299,6 +348,24 @@ $("[data-pecahan]").onclick = () => buka(CFG.folder + CFG.pecahan, null);
 
 // Math Blitz: identitas diisi di dalam gamenya sendiri
 $("#mbMain").onclick = () => buka(CFG.folder + CFG.blitz, dBlitz);
+
+/* ===== TIK: peringatan (cuma komputer) lalu pilih mouse / keyboard ===== */
+const dTik = $("#dTik"), dTikPilih = $("#dTikPilih");
+
+$("[data-tik]").onclick = () => dTik.showModal();
+$("#tikOke").onclick = () => {
+  dTik.close();
+  dTikPilih.showModal();
+};
+$("#tikMouse").onclick = () => buka(CFG.folder + CFG.tikMouse, dTikPilih);
+$("#tikKeyboard").onclick = () => buka(CFG.folder + CFG.tikKeyboard, dTikPilih);
+
+// Letter & Number Shuffle (alat bantu, tanpa ranking)
+$("[data-shuffle]").onclick = () => buka(CFG.folder + CFG.shuffle, null);
+
+// Bad Piggies & 4 Balls in a Row (tanpa ranking)
+$("[data-pig]").onclick = () => buka(CFG.folder + CFG.piggies, null);
+$("[data-balls]").onclick = () => buka(CFG.folder + CFG.balls, null);
 
 // tombol Ranking: tampilkan papan peringkat
 $("#ccRank").onclick = () => {
