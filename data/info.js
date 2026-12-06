@@ -40,29 +40,15 @@ const SEJARAH =
 // Tambah / hapus pengumuman di sini.
 // Format: { tanggal: "DD Mon", judul, isi }
 const PENGUMUMAN = [
+  
   {
-    tanggal: "10 Juni 2026",
-    judul:   "Pengumuman Kelulusan Kelas 6",
-    isi:     "Hasil keputusan kelulusan siswa kelas tahun ajaran 2025/2026.",
+    tanggal: "14 Desember 2026",
+    judul:   "Libur siswa",
+    isi:     "libur semester ganjil dimulai! jangan lupa tetap belajar!",
   },
   {
-    tanggal: "13 Juni 2026",
-    judul:   "Pelepasan Siswa Kelas 6",
-    isi:     "Teruntuk seluruh siswa kelas 6 yang telah menyelesaikan pendidikan di SDN Banjarsari!",
-  },
-  {
-    tanggal: "25 Juni - 01 Juli 2026",
-    judul:   "Penerimaan Peserta Didik Baru (PPDB) 2026/2027",
-    isi:     "Pendaftaran siswa baru untuk tahun ajaran 2026/2027 dibuka mulai 25 Juni hingga 1 Juli 2026. Segera persiapkan berkas pendaftaran anak Anda!",
-  },
-  {
-    tanggal: "2 Juli 2026",
-    judul:   "Pengumuman Hasil Seleksi PPDB",
-    isi:     "Hasil seleksi penerimaan peserta didik baru akan diumumkan pada 2 Juli 2026 pukul 14.00 WIB.",
-  },
-  {
-    tanggal: "3 Juli 2026",
-    judul:   "Daftar Ulang Peserta Didik Baru",
-    isi:     "Calon siswa yang telah dinyatakan diterima wajib melakukan daftar ulang pada 3–5 Juli 2026. Pastikan membawa berkas yang diperlukan agar status penerimaan tetap sah.",
+    tanggal: "21 Desember 2026",
+    judul:   "Rapotan semester gasal tahun ajaran 2026/2027",
+    isi:     "pengambilan hasil evaluasi belajar siswa semester 1 tahun 2026/2027",
   },
 ];
