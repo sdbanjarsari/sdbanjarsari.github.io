@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SD Negeri Banjarsari | Membentuk Generasi Cerdas & Berkarakter</title>
 <link rel="icon" href="logo.png" type="image/png"/>
+<link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <script>
@@ -146,7 +147,7 @@
       <button onclick="showPage('beranda')" id="nav-beranda" class="nav-btn active px-4 py-2 rounded-full text-sm font-display font-semibold transition-all">Beranda</button>
       <button onclick="showPage('profil')"  id="nav-profil"  class="nav-btn px-4 py-2 rounded-full text-sm font-display font-semibold transition-all">Profil Sekolah</button>
 <button onclick="showPage('alumni')"  id="nav-alumni"  class="nav-btn px-4 py-2 rounded-full text-sm font-display font-semibold transition-all">Alumni</button>
-      <button onclick="window.location.href='zona-seru/'" class="bg-primary text-on-primary px-5 py-2 rounded-full text-sm font-display font-bold shadow-md hover:shadow-lg hover:scale-105 transition-all">🎮 Zona Seru</button>
+      <button onclick="window.location.href='zona-seru/'" class="bg-primary text-on-primary px-5 py-2 rounded-full text-sm font-display font-bold shadow-md hover:shadow-lg hover:scale-105 transition-all inline-flex items-center gap-2"><i class="fi fi-rr-game-rules" aria-hidden="true"></i>Zona Seru</button>
   </div>
 
     <div class="flex items-center gap-3">
@@ -166,7 +167,7 @@
     <button onclick="showPage('profil');toggleMenu()"  class="mob-nav-btn text-left px-4 py-3 rounded-xl text-sm font-display font-semibold w-full transition-all">📋 Profil Sekolah</button>
     <button onclick="showPage('alumni');toggleMenu()"  class="mob-nav-btn text-left px-4 py-3 rounded-xl text-sm font-display font-semibold w-full transition-all">🎓 Alumni</button>
     <button onclick="bukaPendaftaran();toggleMenu()"   class="bg-primary text-on-primary text-left px-4 py-3 rounded-xl text-sm font-display font-bold w-full mt-1">📝 Pendaftaran</button>
-    <button onclick="window.location.href='zona-seru/'" class="mob-nav-btn text-left px-4 py-3 rounded-xl text-sm font-display font-semibold w-full transition-all">🎮 Zona Seru</button>
+    <button onclick="window.location.href='zona-seru/'" class="mob-nav-btn text-left px-4 py-3 rounded-xl text-sm font-display font-semibold w-full transition-all flex items-center gap-2"><i class="fi fi-rr-game-rules" aria-hidden="true"></i>Zona Seru</button>
   </div>
 </header>
 
@@ -235,6 +236,7 @@
       <div class="stat-item text-center text-on-primary px-8 border-r border-white/20 last:border-0">
         <div class="font-display font-extrabold text-3xl" id="s-alumni">–</div>
         <div class="text-xs font-display font-semibold uppercase tracking-widest opacity-75 mt-1">Total Alumni</div>
+        <div class="text-[10px] font-display font-semibold tracking-wide opacity-60 mt-0.5 normal-case">(sejak 2026)</div>
       </div>
       <div class="stat-item text-center text-on-primary px-8 border-r border-white/20 last:border-0">
         <div class="font-display font-extrabold text-3xl" id="s-angkatan">–</div>
@@ -351,7 +353,7 @@
       <div class="flex flex-col md:flex-row justify-between gap-12 mb-12">
         <div class="max-w-xs">
           <div class="font-display font-extrabold text-xl text-primary mb-3" id="ft-nama">SD Negeri Banjarsari</div>
-          <p class="text-on-surface-variant text-sm leading-relaxed" id="ft-alamat">Banjarsari, Kec. Buduran, Kabupaten Sidoarjo, Jawa Timur 61252</p>
+          <a class="text-on-surface-variant text-sm leading-relaxed hover:text-primary underline decoration-dotted underline-offset-2" id="ft-alamat" href="https://maps.app.goo.gl/2djwsBDMY4d3ozsG7" target="_blank" rel="noopener" title="Buka lokasi sekolah di Google Maps">Banjarsari, Kec. Buduran, Kabupaten Sidoarjo, Jawa Timur 61252</a>
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
           <div class="flex flex-col gap-3">
@@ -370,6 +372,7 @@
             <h5 class="text-xs font-display font-bold uppercase tracking-widest text-secondary">Kontak</h5>
             <span class="text-on-surface-variant text-sm" id="ft-telp">–</span>
             <span class="text-on-surface-variant text-sm" id="ft-email">–</span>
+            <a class="text-on-surface-variant hover:text-secondary text-sm transition-colors" href="https://maps.app.goo.gl/2djwsBDMY4d3ozsG7" target="_blank" rel="noopener">Google Maps ↗</a>
           </div>
         </div>
       </div>
@@ -423,7 +426,7 @@
             </div>
             <div class="flex justify-between items-start">
               <span class="text-xs font-display font-bold text-on-surface-variant uppercase mt-1">Alamat</span>
-              <span class="font-display font-semibold text-primary text-right text-sm max-w-[180px]" id="pi-alamat">–</span>
+              <a class="font-display font-semibold text-primary text-right text-sm max-w-[180px] underline decoration-dotted underline-offset-2 hover:decoration-solid" id="pi-alamat" href="https://maps.app.goo.gl/2djwsBDMY4d3ozsG7" target="_blank" rel="noopener" title="Buka lokasi sekolah di Google Maps">–</a>
             </div>
           </div>
         </div>
@@ -483,7 +486,8 @@
               </div>
               <div>
                 <p class="text-xs font-display font-bold uppercase text-on-surface-variant mb-1">Lokasi</p>
-                <p class="font-display font-semibold text-on-surface text-sm" id="pi-lokasi">–</p>
+                <a class="block font-display font-semibold text-on-surface text-sm underline decoration-dotted underline-offset-2 hover:text-primary" id="pi-lokasi" href="https://maps.app.goo.gl/2djwsBDMY4d3ozsG7" target="_blank" rel="noopener" title="Buka lokasi sekolah di Google Maps">–</a>
+                <a class="inline-flex items-center gap-1 mt-0.5 text-xs font-display font-bold text-secondary hover:underline" href="https://maps.app.goo.gl/2djwsBDMY4d3ozsG7" target="_blank" rel="noopener">Buka di Google Maps <span class="material-symbols-outlined text-[14px]">open_in_new</span></a>
               </div>
             </div>
           </div>
