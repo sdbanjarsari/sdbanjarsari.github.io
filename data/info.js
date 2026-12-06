@@ -42,13 +42,18 @@ const SEJARAH =
 const PENGUMUMAN = [
   
   {
-    tanggal: "14 Desember 2026",
+    tanggal: "14 Des 2026",
     judul:   "Libur siswa",
     isi:     "libur semester ganjil dimulai! jangan lupa tetap belajar!",
   },
   {
-    tanggal: "21 Desember 2026",
+    tanggal: "21 Des 2026",
     judul:   "Rapotan semester gasal tahun ajaran 2026/2027",
     isi:     "pengambilan hasil evaluasi belajar siswa semester 1 tahun 2026/2027",
+  },
+    {
+    tanggal: "5 Jan 2026",
+    judul:   "Masuk sekolah semester Genap tahun 2026/2027",
+    isi:     "yay, ketemu guru dan teman sekolah lagi!!",
   },
 ];
